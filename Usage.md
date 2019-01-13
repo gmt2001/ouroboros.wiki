@@ -1,0 +1,83 @@
+```sh
+usage: ouroboros [-h] [-d DOCKER_SOCKETS [DOCKER_SOCKETS ...]] [-i INTERVAL]
+                 [-l {debug,info,warn,error,critical}] [-o]
+                 [-m MONITOR [MONITOR ...]] [-n IGNORE [IGNORE ...]] [-c] [-L]
+                 [-r REPO_USER] [-R REPO_PASS] [-D {prometheus,influxdb}]
+                 [-a PROMETHEUS_ADDR] [-p PROMETHEUS_PORT] [-I INFLUX_URL]
+                 [-P INFLUX_PORT] [-U INFLUX_USERNAME] [-x INFLUX_PASSWORD]
+                 [-X INFLUX_DATABASE] [-s] [-V]
+                 [-w WEBHOOK_URLS [WEBHOOK_URLS ...]]
+
+ouroboros
+
+optional arguments:
+  -h, --help            show this help message and exit
+
+Core:
+  Configuration of core functionality
+
+  -d DOCKER_SOCKETS [DOCKER_SOCKETS ...], --docker-sockets DOCKER_SOCKETS [DOCKER_SOCKETS ...]
+                        Sockets for docker management
+                        DEFAULT: "unix://var/run/docker.sock"
+                        EXAMPLE: -d unix://var/run/docker.sock tcp://192.168.1.100:2376
+  -i INTERVAL, --interval INTERVAL
+                        Interval in seconds between checking for updates
+                        DEFAULT: 300
+  -l {debug,info,warn,error,critical}, --log-level {debug,info,warn,error,critical}
+                        Set logging level
+                        DEFAULT: info
+  -o, --run-once        Single run
+
+Docker:
+  Configuration of docker functionality
+
+  -m MONITOR [MONITOR ...], --monitor MONITOR [MONITOR ...]
+                        Which container(s) to monitor
+                        DEFAULT: All
+  -n IGNORE [IGNORE ...], --ignore IGNORE [IGNORE ...]
+                        Container(s) to ignore
+                        EXAMPLE: -n container1 container2
+  -c, --cleanup         Remove old images after updating
+  -L, --latest          Check for latest image instead of pulling current tag
+  -r REPO_USER, --repo-user REPO_USER
+                        Private docker repository username
+                        EXAMPLE: foo@bar.baz
+  -R REPO_PASS, --repo-pass REPO_PASS
+                        Private docker repository password
+                        EXAMPLE: MyPa$$w0rd
+
+Data Export:
+  Configuration of data export functionality
+
+  -D {prometheus,influxdb}, --data-export {prometheus,influxdb}
+                        Enable exporting of data for chosen option
+  -a PROMETHEUS_ADDR, --prometheus-addr PROMETHEUS_ADDR
+                        Bind address to run Prometheus exporter on. Has no effect without --data-export prometheus
+                        DEFAULT: 127.0.0.1
+  -p PROMETHEUS_PORT, --prometheus-port PROMETHEUS_PORT
+                        Port to run Prometheus exporter on. Has no effect without --data-export prometheus
+                        DEFAULT: 8000
+  -I INFLUX_URL, --influx-url INFLUX_URL
+                        URL for influxdb, Has no effect without --data-export influxdb
+                        DEFAULT: 127.0.0.1
+  -P INFLUX_PORT, --influx-port INFLUX_PORT
+                        PORT for influxdb, Has no effect without --data-export influxdb
+                        DEFAULT: 8086
+  -U INFLUX_USERNAME, --influx-username INFLUX_USERNAME
+                        Username for influxdb, Has no effect without --data-export influxdb
+                        DEFAULT: root
+  -x INFLUX_PASSWORD, --influx-password INFLUX_PASSWORD
+                        Password for influxdb, Has no effect without --data-export influxdb
+                        DEFAULT: root
+  -X INFLUX_DATABASE, --influx-database INFLUX_DATABASE
+                        Database for influxdb, Required if using influxdb. Has no effect without --data-export influxdb.
+                        DEFAULT: root
+  -s, --influx-ssl      Use SSL when connecting to influxdb
+  -V, --influx-verify-ssl
+                        Verify SSL certificate when connecting to influxdb
+  -w WEBHOOK_URLS [WEBHOOK_URLS ...], --webhook-urls WEBHOOK_URLS [WEBHOOK_URLS ...]
+                        Webhook POST urls
+                        EXAMPLE: -w https://domain.tld/1234/asdf http://123.123.123.123:4040/re235
+
+EXAMPLE: ouroboros -d tcp://1.2.3.4:5678 -i 20 -m container1 container2 -l warn
+```
