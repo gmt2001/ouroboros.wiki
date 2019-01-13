@@ -1,3 +1,11 @@
+> All command line arguments can be substituted with an environment variable
+
+Command line arguments can be viewed by running:
+
+```
+docker run --rm pyouroboros/ouroboros --help
+```
+
 ```sh
 usage: ouroboros [-h] [-d DOCKER_SOCKETS [DOCKER_SOCKETS ...]] [-i INTERVAL]
                  [-l {debug,info,warn,error,critical}] [-o]
