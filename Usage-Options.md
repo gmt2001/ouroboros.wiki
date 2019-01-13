@@ -104,8 +104,10 @@ docker run -d --name ouroboros \
   pyouroboros/ouroboros
 ```
 
-Sample env.list:
+Sample `env.list`:
 
+```
 DOCKER_SOCKETS=tcp://localhost:2375
 INTERVAL=60
 MONITOR="container_1 container_2"
+```
