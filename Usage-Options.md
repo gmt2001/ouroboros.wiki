@@ -1,4 +1,4 @@
-> All command line arguments can be substituted with an environment variable
+
 
 Command line arguments can be viewed by running:
 
@@ -7,6 +7,7 @@ docker run --rm pyouroboros/ouroboros --help
 ```
 
 ## Options
+> All command line arguments can be substituted with an environment variable
 
 ```sh
 usage: ouroboros [-h] [-d DOCKER_SOCKETS [DOCKER_SOCKETS ...]] [-i INTERVAL]
@@ -96,11 +97,14 @@ EXAMPLE: ouroboros -d tcp://1.2.3.4:5678 -i 20 -m container1 container2 -l warn
 
 You can provide a docker env file to supplement a config file with all the above listed arguments by utilizing the supported environment variables.
 
+```sh
 docker run -d --name ouroboros \
   --env-file env.list \
   -v /var/run/docker.sock:/var/run/docker.sock \
   pyouroboros/ouroboros
-Sample env.list
+```
+
+Sample env.list:
 
 DOCKER_SOCKETS=tcp://localhost:2375
 INTERVAL=60
