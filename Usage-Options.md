@@ -51,10 +51,10 @@ Docker:
   -c, --cleanup         Remove old images after updating
   -L, --latest          Check for latest image instead of pulling current tag
   -r REPO_USER, --repo-user REPO_USER
-                        Private docker repository username
+                        Private docker registry username
                         EXAMPLE: foo@bar.baz
   -R REPO_PASS, --repo-pass REPO_PASS
-                        Private docker repository password
+                        Private docker registry password
                         EXAMPLE: MyPa$$w0rd
 
 Data Export:
