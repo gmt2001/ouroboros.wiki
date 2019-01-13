@@ -111,3 +111,96 @@ DOCKER_SOCKETS=tcp://localhost:2375
 INTERVAL=60
 MONITOR="container_1 container_2"
 ```
+
+## Examples
+### Change update frequency
+
+An `interval` argument can be supplied to change how often ouroboros checks the remote docker registry for image updates (in seconds).
+
+> Default is 300s
+
+```bash
+docker run -d --name ouroboros \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  pyouroboros/ouroboros --interval 600
+```
+
+### Monitor select containers
+
+By default, ouroboros will monitor all running docker containers, but can be overridden to only monitor select containers by passing a `monitor` argument which supports an infinite amount of container names.
+
+> Default is all
+
+```bash
+docker run -d --name ouroboros \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  pyouroboros/ouroboros --monitor container_1 container_2 container_3
+```
+
+### Change loglevel
+
+The amount of logging details can be supressed by providing a `loglevel` argument.
+
+> Default is info
+
+```bash
+docker run -d --name ouroboros \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  pyouroboros/ouroboros --loglevel debug
+```
+
+### Update all containers and quit ouroboros
+
+If you prefer ouroboros didn't run all the time and only update all of your running containers in one go, provide the `runonce` argument and ouroboros will terminate itself after updating all your containers one time.
+
+> Default is `False`
+
+```bash
+docker run -d --name ouroboros \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  pyouroboros/ouroboros --runonce
+```
+
+### Remove old docker images
+
+Ouroboros has the option to remove the older docker image if a new one is found and the container is then updated. To tidy up after updates, pass the `cleanup` argument.
+
+> Default is `False`
+
+```bash
+docker run -d --name ouroboros \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  pyouroboros/ouroboros --cleanup
+```
+
+### Prometheus metrics
+
+Ouroboros keeps track of containers being updated and how many are being monitored. Said metrics are exported using [prometheus](https://prometheus.io/). Metrics are collected by ouroboros with or without this flag, it is up to you if you would like to expose the port or not. You can also bind the http server to a different interface for systems using multiple networks. `--metrics-port` and `--metrics-addr` can run independently of each other without issue.
+
+#### Port
+
+> Default is `8000`
+
+```bash
+ docker run -d --name ouroboros \	 ://my-webhook-1 https://my-webhook-2
+   -p 5000:5000 \	 ://my-webhook-1 https://my-webhook-2
+   -v /var/run/docker.sock:/var/run/docker.sock \	 ://my-webhook-1 https://my-webhook-2
+   pyouroboros/ouroboros --metrics-port 5000	 ://my-webhook-1 https://my-webhook-2
+ ```
+
+You should then be able to see the metrics at http://localhost:5000/
+
+#### Bind Address
+
+Ouroboros allows you to bind the exporter to a different interface using the `--metrics-addr` argument. This works better for the CLI since docker networks always use `172.*.*.*` addresses, unless you have a very specific config.
+
+> Default is `0.0.0.0`
+
+```bash
+docker run -d --name ouroboros \
+  -p 8000:8000 \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  pyouroboros/ouroboros --metrics-addr 10.0.0.1
+```
+
+Then access via http://10.0.0.1:8000/
