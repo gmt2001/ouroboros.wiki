@@ -4,3 +4,4 @@ Welcome to the ouroboros wiki!
  - [Usage Options](https://github.com/pyouroboros/ouroboros/wiki/Usage-Options)
  - [Private Registries](https://github.com/pyouroboros/ouroboros/wiki/Private-Registries)
  - [Scheduling](https://github.com/pyouroboros/ouroboros/wiki/Scheduling)
+ - [Timzezone Configuration](https://github.com/pyouroboros/ouroboros/wiki/Timezone-Configuration)
