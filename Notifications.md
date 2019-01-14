@@ -13,5 +13,8 @@ docker run -d --name ouroboros \
   -v /var/run/docker.sock:/var/run/docker.sock \
   pyouroboros/ouroboros --webhook-urls https://hooks.slack.com/something https://discordapp.com/api/webhooks/something
 ```
-
+**Discord**
 ![alt text](https://i.imgur.com/KWhIkhE.png)
+
+**Pushover**
+![alt text](https://i.imgur.com/UhdHmvv.jpg)
