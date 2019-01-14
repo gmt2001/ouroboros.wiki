@@ -197,7 +197,7 @@ Ouroboros keeps track of containers being updated and how many are being monitor
 ```bash
 docker run -d --name ouroboros \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  -p 8000:8000 pyouroboros/ouroboros --interval 30 --data-export prometheus --prometheus-addr 0.0.0.0
+  -p 8000:8000 pyouroboros/ouroboros --data-export prometheus --prometheus-addr 0.0.0.0
  ```
 
 You should then be able to see the metrics at http://localhost:8000/
