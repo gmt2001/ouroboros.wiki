@@ -97,7 +97,7 @@ EXAMPLE: ouroboros -d tcp://1.2.3.4:5678 -i 20 -m container1 container2 -l warn
 
 You can provide a docker env file to supplement a config file with all the above listed arguments by utilizing the supported environment variables.
 
-```sh
+```bash
 docker run -d --name ouroboros \
   --env-file env.list \
   -v /var/run/docker.sock:/var/run/docker.sock \
@@ -113,6 +113,7 @@ MONITOR="container_1 container_2"
 ```
 
 ## Examples
+
 ### Change update frequency
 
 An `interval` argument can be supplied to change how often ouroboros checks the remote docker registry for image updates (in seconds).
@@ -137,9 +138,17 @@ docker run -d --name ouroboros \
   pyouroboros/ouroboros --monitor container_1 container_2 container_3
 ```
 
+**Ignore select containers**
+
+```bash
+docker run -d --name ouroboros \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  pyouroboros/ouroboros --ignore container_1 container_2 container_3
+```
+
 ### Change loglevel
 
-The amount of logging details can be supressed by providing a `loglevel` argument.
+The amount of logging details can be suppressed by providing a `log-level` argument.
 
 > Default is info
 
@@ -151,7 +160,7 @@ docker run -d --name ouroboros \
 
 ### Update all containers and quit ouroboros
 
-If you prefer ouroboros didn't run all the time and only update all of your running containers in one go, provide the `runonce` argument and ouroboros will terminate itself after updating all your containers one time.
+If you prefer ouroboros didn't run all the time and only update all of your running containers in one go, provide the `run-once` argument and ouroboros will terminate itself after updating all your containers one time.
 
 > Default is `False`
 
@@ -175,35 +184,23 @@ docker run -d --name ouroboros \
 
 ### Prometheus metrics
 
-Ouroboros keeps track of containers being updated and how many are being monitored. Said metrics are exported using [prometheus](https://prometheus.io/). Metrics are collected by ouroboros with or without this flag, it is up to you if you would like to expose the port or not. You can also bind the http server to a different interface for systems using multiple networks. `--metrics-port` and `--metrics-addr` can run independently of each other without issue.
+Ouroboros keeps track of containers being updated and how many are being monitored. Said metrics are exported using [prometheus](https://prometheus.io/). You can also bind the http server to a different interface for systems using multiple networks. `--prometheus-port` and `--prometheus-addr` can run independently of each other without issue.
 
-#### Port
+> Prometheus exporter will not be reachable by default inside of a container. You will need to intentionally bind to `0.0.0.0` for docker network interfaces to be able to reach the exporter the host network. This was done intentionally for security reasons.
 
-> Default is `8000`
+#### Bind Address & Port
 
-```bash
- docker run -d --name ouroboros \	 ://my-webhook-1 https://my-webhook-2
-   -p 5000:5000 \	 ://my-webhook-1 https://my-webhook-2
-   -v /var/run/docker.sock:/var/run/docker.sock \	 ://my-webhook-1 https://my-webhook-2
-   pyouroboros/ouroboros --metrics-port 5000	 ://my-webhook-1 https://my-webhook-2
- ```
+> Bind Address default is `127.0.0.1`
 
-You should then be able to see the metrics at http://localhost:5000/
-
-#### Bind Address
-
-Ouroboros allows you to bind the exporter to a different interface using the `--metrics-addr` argument. This works better for the CLI since docker networks always use `172.*.*.*` addresses, unless you have a very specific config.
-
-> Default is `0.0.0.0`
+> Port Default is `8000`
 
 ```bash
 docker run -d --name ouroboros \
-  -p 8000:8000 \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  pyouroboros/ouroboros --metrics-addr 10.0.0.1
-```
+  -p 8000:8000 pyouroboros/ouroboros --interval 30 --data-export prometheus --prometheus-addr 0.0.0.0
+ ```
 
-Then access via http://10.0.0.1:8000/
+You should then be able to see the metrics at http://localhost:8000/
 
 **Example text from endpoint:**
 
@@ -224,12 +221,12 @@ containers_being_monitored 2.0
 
 ### Webhook Notifications
 
-See [notifications](#notifications)
+See the [notifications wiki](https://github.com/pyouroboros/ouroboros/wiki/Notifications) for more details.
 
  > Default is `None`
 
  ```bash
 docker run -d --name ouroboros \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  pyouroboros/ouroboros --webhook-urls http://my-webhook-1 https://my-webhook-2
+  pyouroboros/ouroboros --webhook-urls https://hooks.slack.com/something https://discordapp.com/api/webhooks/something
 ```
