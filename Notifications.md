@@ -1,6 +1,7 @@
 ### Email
 
-![alt text](https://i.imgur.com/ZoI053H.jpg)
+<img src="https://i.imgur.com/ZoI053H.jpg" alt="alt text" width="40%" height="40%">
+
 
 ### Webhooks
 
@@ -19,8 +20,8 @@ docker run -d --name ouroboros \
 ```
 **Discord**
 
-![alt text](https://i.imgur.com/KWhIkhE.png)
+<img src="https://i.imgur.com/KWhIkhE.png" alt="alt text" width="40%" height="40%">
 
 **Pushover**
 
-![alt text](https://i.imgur.com/UhdHmvv.jpg)
+<img src="https://i.imgur.com/UhdHmvv.jpg" alt="alt text" width="40%" height="40%">
