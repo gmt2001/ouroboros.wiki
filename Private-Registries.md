@@ -1,5 +1,3 @@
-# Private Registries
-
 If your running containers' docker images are stored in a secure registry that requires a username and password, simply run ouroboros with 2 arguments or the equivalent environment variables.
 
 ### Command line arguments
