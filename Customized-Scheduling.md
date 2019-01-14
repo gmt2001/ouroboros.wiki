@@ -22,4 +22,4 @@ Example using ouroboros to update containers every Monday at 5AM:
 * 5 * * 1 ouroboros --interval 1 --run-once
 ```
 
-Using the [`--run-once`](#update-all-containers-and-quit-ouroboros) arg tells ouroboros to make one pass updating all/specified containers and then exit.
+Using the `--run-once` arg tells ouroboros to make one pass updating all/specified containers and then exit.
