@@ -1,3 +1,7 @@
+### Email
+
+![alt text](https://i.imgur.com/ZoI053H.jpg)
+
 ### Webhooks
 
 Ouroboros has the ability to trigger multiple webhooks for slack, discord, pushover integration or other automation without the need to specify the webhook type. Ouroboros will auto determine where the webhook should be sent depending on the url. Detailed request information can be seen by [enabling the debug loglevel](https://github.com/pyouroboros/ouroboros/wiki/Usage). If the appropriate [args/environment variables](https://github.com/pyouroboros/ouroboros/wiki/Usage) are supplied, a POST request will be sent to specified URLs with payload like so:
