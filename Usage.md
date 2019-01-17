@@ -10,14 +10,18 @@ docker run --rm pyouroboros/ouroboros --help
 > All command line arguments can be substituted with an environment variable
 
 ```sh
-usage: ouroboros [-h] [-d DOCKER_SOCKETS [DOCKER_SOCKETS ...]] [-i INTERVAL]
-                 [-l {debug,info,warn,error,critical}] [-o]
+usage: ouroboros [-h] [-v] [-d DOCKER_SOCKETS [DOCKER_SOCKETS ...]]
+                 [-i INTERVAL] [-l {debug,info,warn,error,critical}] [-u] [-o]
                  [-m MONITOR [MONITOR ...]] [-n IGNORE [IGNORE ...]] [-c] [-L]
                  [-r REPO_USER] [-R REPO_PASS] [-D {prometheus,influxdb}]
                  [-a PROMETHEUS_ADDR] [-p PROMETHEUS_PORT] [-I INFLUX_URL]
                  [-P INFLUX_PORT] [-U INFLUX_USERNAME] [-x INFLUX_PASSWORD]
                  [-X INFLUX_DATABASE] [-s] [-V]
-                 [-w WEBHOOK_URLS [WEBHOOK_URLS ...]]
+                 [-w WEBHOOK_URLS [WEBHOOK_URLS ...]] [-y PUSHOVER_TOKEN]
+                 [-Y PUSHOVER_DEVICE] [-z PUSHOVER_USER] [-e SMTP_HOST]
+                 [-E SMTP_PORT] [-f] [-F SMTP_USERNAME] [-g SMTP_PASSWORD]
+                 [-G SMTP_RECIPIENTS [SMTP_RECIPIENTS ...]]
+                 [-j SMTP_FROM_EMAIL] [-J SMTP_FROM_NAME]
 
 ouroboros
 
@@ -27,6 +31,7 @@ optional arguments:
 Core:
   Configuration of core functionality
 
+  -v, --version         show program's version number and exit
   -d DOCKER_SOCKETS [DOCKER_SOCKETS ...], --docker-sockets DOCKER_SOCKETS [DOCKER_SOCKETS ...]
                         Sockets for docker management
                         DEFAULT: "unix://var/run/docker.sock"
@@ -37,6 +42,7 @@ Core:
   -l {debug,info,warn,error,critical}, --log-level {debug,info,warn,error,critical}
                         Set logging level
                         DEFAULT: info
+  -u, --self-update     Let ouroboros update itself
   -o, --run-once        Single run
 
 Docker:
@@ -86,9 +92,44 @@ Data Export:
   -s, --influx-ssl      Use SSL when connecting to influxdb
   -V, --influx-verify-ssl
                         Verify SSL certificate when connecting to influxdb
+
+Notifications:
+  Configuration of notification functionality
+
   -w WEBHOOK_URLS [WEBHOOK_URLS ...], --webhook-urls WEBHOOK_URLS [WEBHOOK_URLS ...]
                         Webhook POST urls
                         EXAMPLE: -w https://domain.tld/1234/asdf http://123.123.123.123:4040/re235
+  -y PUSHOVER_TOKEN, --pushover-token PUSHOVER_TOKEN
+                        Pushover token to authenticate against application
+                        EXAMPLE: -y af2r52352asd
+  -Y PUSHOVER_DEVICE, --pushover-device PUSHOVER_DEVICE
+                        Device to receive pushover notification
+                        EXAMPLE: -Y SamsungGalaxyS8
+  -z PUSHOVER_USER, --pushover-user PUSHOVER_USER
+                        Pushover user bound to application
+                        EXAMPLE: -z asdfweawefasdfawef
+  -e SMTP_HOST, --smtp-host SMTP_HOST
+                        SMTP relay hostname
+                        EXAMPLE: -e smtp.gmail.com
+  -E SMTP_PORT, --smtp-port SMTP_PORT
+                        SMTP relay port
+                        EXAMPLE: -E 587
+  -f, --smtp-starttls   SMTP relay uses STARTTLS
+  -F SMTP_USERNAME, --smtp-username SMTP_USERNAME
+                        SMTP relay username
+                        EXAMPLE: -F ouroboros@ouroboros.com
+  -g SMTP_PASSWORD, --smtp-password SMTP_PASSWORD
+                        SMTP relay password
+                        EXAMPLE: -g MyPa$$w0rd
+  -G SMTP_RECIPIENTS [SMTP_RECIPIENTS ...], --smtp-recipients SMTP_RECIPIENTS [SMTP_RECIPIENTS ...]
+                        SMTP notification recipients
+                        EXAMPLE: -G ouroboros@ouroboros.com ouroboros2@ouroboros.com
+  -j SMTP_FROM_EMAIL, --smtp-from-email SMTP_FROM_EMAIL
+                        SMTP from email
+                        EXAMPLE: -g notifications@ouroboros.com
+  -J SMTP_FROM_NAME, --smtp-from-name SMTP_FROM_NAME
+                        SMTP from name
+                        DEFAULT: Ouroboros
 
 EXAMPLE: ouroboros -d tcp://1.2.3.4:5678 -i 20 -m container1 container2 -l warn
 ```
