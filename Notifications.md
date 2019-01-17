@@ -1,9 +1,19 @@
-### Email
+## Email
 
 <img src="https://i.imgur.com/ZoI053H.jpg" alt="alt text" width="40%" height="40%">
 
 
-### Webhooks
+### Example(gmail)
+
+```sh
+docker run -d --name ouroboros \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  pyouroboros/ouroboros \
+  --smtp-starttls --smtp-host 'smtp.gmail.com' --smtp-port 587 --smtp-username 'mybotaccount@gmail.com' \ 
+  --smtp-password 'mybotpassword' --smtp-recipients 'myreceivingemail@gmail.com' --smtp-from-email 'ouroboros'
+```
+
+## Webhooks
 
 Ouroboros has the ability to trigger multiple webhooks for slack, discord, pushover integration or other automation without the need to specify the webhook type. Ouroboros will auto determine where the webhook should be sent depending on the url. Detailed request information can be seen by [enabling the debug loglevel](https://github.com/pyouroboros/ouroboros/wiki/Usage). If the appropriate [args/environment variables](https://github.com/pyouroboros/ouroboros/wiki/Usage) are supplied, a POST request will be sent to specified URLs with payload like so:
 
