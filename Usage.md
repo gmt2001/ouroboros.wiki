@@ -215,7 +215,7 @@ The amount of logging details can be suppressed by providing a `log-level` argum
 ```bash
 docker run -d --name ouroboros \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  pyouroboros/ouroboros --loglevel debug
+  pyouroboros/ouroboros --log-level debug
 ```
 
 ### Update all containers and quit ouroboros
@@ -227,7 +227,7 @@ If you prefer ouroboros didn't run all the time and only update all of your runn
 ```bash
 docker run -d --name ouroboros \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  pyouroboros/ouroboros --runonce
+  pyouroboros/ouroboros --run-once
 ```
 
 ### Remove old docker images
