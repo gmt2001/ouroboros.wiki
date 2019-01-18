@@ -153,6 +153,25 @@ INTERVAL=60
 MONITOR="container_1 container_2"
 ```
 
+## Docker Compose
+
+```yaml
+version: '3'
+services:
+  nginx:
+    image: nginx:1.14-alpine
+    ports:
+     - 80:80
+  ouroboros:
+    image: pyouroboros/ouroboros
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --interval 60 --log-level debug
+    environment:
+    - REPO_USER=user
+    - REPO_PASS=password
+```
+
 ## Examples
 
 ### Change update frequency
