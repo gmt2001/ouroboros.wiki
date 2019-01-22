@@ -22,6 +22,13 @@ docker run --rm pyouroboros/ouroboros --help
     * [Latest](#latest)
     * [Repository User](#repository-user)
     * [Repository Password](#repository-password)
+* [Examples](examples)
+  * [Configuration](#configuration)
+    * [.env File](#env-file)
+    * [docker-compose](#docker-compose)
+  * [Scenarios](#scenarios)
+    * [Prometheus](#prometheus)
+    * [Influxdb](#influxdb)
 
 ## Help
 **Type:** Boolean - Interrupting  
@@ -162,7 +169,7 @@ Define a password for repository authentication. Will be ignored without definin
 ###
 
 
-## Config File
+## .env File
 
 You can provide a docker env file to supplement a config file with all the above listed arguments by utilizing the supported environment variables.
 
