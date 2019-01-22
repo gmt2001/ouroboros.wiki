@@ -6,7 +6,7 @@ docker run --rm pyouroboros/ouroboros --help
 > All command line arguments can be substituted with an environment variable. command line options are kebab-case and environment variables are SCREAMING_CASE. E.g. `--docker-sockets vs. DOCKER_SOCKETS`. All examples will be given as environment variables for a `docker run` as --help will show command line examples
 
 * [Help](#help)
-* Core
+* [Core](#core)
   * [Version](#version)
   * [Docker Sockets](#docker-sockets)
   * [Docker TLS Verify](#docker-tls-verify)
@@ -14,7 +14,7 @@ docker run --rm pyouroboros/ouroboros --help
   * [Log Level](#log-level)
   * [Self Update](#self-update)
   * [Run Once](#run-once)
-* Docker Specifics
+* [Docker Specifics](#docker-specifics)
   * [Monitor](#monitor)
   * [Ignore](#ignore)
   * [Label Enable](#label-enable)
