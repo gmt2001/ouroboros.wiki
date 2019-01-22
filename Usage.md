@@ -22,6 +22,17 @@ docker run --rm pyouroboros/ouroboros --help
     * [Latest](#latest)
     * [Repository User](#repository-user)
     * [Repository Password](#repository-password)
+  * [Data Export Options](#data-export-options)
+    * [Data Export](#data-export)
+    * [Prometheus Address](#prometheus-address)
+    * [Prometheus Port](#prometheus-port)
+    * [Influx URL](#influx-url)
+    * [Influx Port](#influx-port)
+    * [Influx Username](#influx-username)
+    * [Influx Password](#influx-password)
+    * [Influx Database](#influx-database)
+    * [Influx SSL](#influx-ssl)
+    * [Influx Verify SSL](#influx-verify-ssl)
 * [Examples](examples)
   * [Configuration](#configuration)
     * [.env File](#env-file)
@@ -166,8 +177,103 @@ Define a username for repository authentication. Will be ignored without definin
 
 Define a password for repository authentication. Will be ignored without defining a repository username.
 
-###
+## Data Export
 
+### Log Level
+**Type:** String - Choice  
+**Command Line:**  `-D, --data-export`  
+**Environment Variable:** `DATA_EXPORT`  
+**Choices:**
+* prometheus
+* influxdb
+**Example:** 
+`-e DATA_EXPORT=influxdb`  
+
+Enables exporting metric data to your chosen application. If you choose Prometheus, and self update, port bindings will not persist. It is recommended to reverse proxy your exporter through nginx. If you choose influxdb, you must set influx database at minimum.
+
+### Prometheus Address
+**Type:** String  
+**Command Line:**  `-a, --prometheus-addr`  
+**Environment Variable:** `PROMETHEUS_ADDR`  
+**Default:** `127.0.0.1`  
+**Example:** `-e PROMETHEUS_ADDR=0.0.0.0`  
+
+Bind address for prometheus exporter to attach to.
+
+### Prometheus Port
+**Type:** Integer  
+**Command Line:**  `-p, --prometheus-port`  
+**Environment Variable:** `PROMETHEUS_PORT`  
+**Default:** `8000`  
+**Example:** `-e PROMETHEUS_PORT=3579`  
+
+Bind port for prometheus exporter to attach to.
+
+### Influx URL
+**Type:** String  
+**Command Line:**  `-I, --influx-url`  
+**Environment Variable:** `INFLUX_URL`  
+**Default:** `127.0.0.1`  
+**Example:** `-e INFLUX_URL=192.168.1.100`  
+
+URL influxdb is listening on
+
+### Influx Port
+**Type:** Integer  
+**Command Line:**  `-P, --influx-port`  
+**Environment Variable:** `INFLUX_PORT`  
+**Default:** `8086`  
+**Example:** `-e INFLUX_PORT=8123`  
+
+Port influxdb is listening on
+
+
+### Influx Username
+**Type:** String  
+**Command Line:**  `-U, --influx-username`  
+**Environment Variable:** `INFLUX_USERNAME`  
+**Default:** `root`  
+**Example:** `-e INFLUX_USERNAME=ouroboros`  
+
+Username to authenticate to influx with.
+
+### Influx Password
+**Type:** String  
+**Command Line:**  `-x, --influx-password`  
+**Environment Variable:** `INFLUX_PASSWORD`  
+**Default:** `root`  
+**Example:** `-e INFLUX_PASSWORD=soroboruo`  
+
+Password to authenticate to influx with.
+
+### Influx Database
+**Type:** String  
+**Command Line:**  `-X, --influx-database`  
+**Environment Variable:** `INFLUX_DATABASE`  
+**Default:** `None`  
+**Example:** `-e INFLUX_DATABASE=ouroboros`  
+
+Database to save data points to. Not set and required if using influxdb.
+
+
+### Influx SSL
+**Type:** Boolean  
+**Command Line:**  `-s, --influx-ssl`  
+**Environment Variable:** `INFLUX_SSL`  
+**Default:** `None`  
+**Example:** `-e INFLUX_SSL=true`  
+
+Use SSL when connecting to influxdb. (mainly used when influxdb is behind an https reverse proxy)
+
+
+### Influx Verify SSL
+**Type:** Boolean  
+**Command Line:**  `-V, --influx-verify-ssl`  
+**Environment Variable:** `INFLUX_VERIFY_SSL`  
+**Default:** `False`  
+**Example:** `-e INFLUX_VERIFY_SSL=true`  
+
+Verify the ssl certificate used when connecting to influxdb. only used in conjunction with influx ssl
 
 ## .env File
 
