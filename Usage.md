@@ -1,41 +1,42 @@
-
-
 Command line arguments can be viewed by running:
 
 ```
 docker run --rm pyouroboros/ouroboros --help
 ```
 
-## Options
-> All command line arguments can be substituted with an environment variable
+# Options
+> All command line arguments can be substituted with an environment variable. command line options are kebab-case and environment variables are SCREAMING_CASE. E.g. `--docker-sockets vs. DOCKER_SOCKETS`. All examples will be given as environment variables for a `docker run` as --help will show command line examples
 
-```sh
-usage: ouroboros [-h] [-v] [-d DOCKER_SOCKETS [DOCKER_SOCKETS ...]]
-                 [-i INTERVAL] [-l {debug,info,warn,error,critical}] [-u] [-o]
-                 [-m MONITOR [MONITOR ...]] [-n IGNORE [IGNORE ...]] [-c] [-L]
-                 [-r REPO_USER] [-R REPO_PASS] [-D {prometheus,influxdb}]
-                 [-a PROMETHEUS_ADDR] [-p PROMETHEUS_PORT] [-I INFLUX_URL]
-                 [-P INFLUX_PORT] [-U INFLUX_USERNAME] [-x INFLUX_PASSWORD]
-                 [-X INFLUX_DATABASE] [-s] [-V]
-                 [-w WEBHOOK_URLS [WEBHOOK_URLS ...]] [-y PUSHOVER_TOKEN]
-                 [-Y PUSHOVER_DEVICE] [-z PUSHOVER_USER] [-e SMTP_HOST]
-                 [-E SMTP_PORT] [-f] [-F SMTP_USERNAME] [-g SMTP_PASSWORD]
-                 [-G SMTP_RECIPIENTS [SMTP_RECIPIENTS ...]]
-                 [-j SMTP_FROM_EMAIL] [-J SMTP_FROM_NAME]
+## Help
+**Type:** `Boolean - Interrupting`  
+**Command Line:**  `-h, --help`  
 
-ouroboros
+Shows the help message then exits
 
-optional arguments:
-  -h, --help            show this help message and exit
+## Core
+### Version
+**Type:** `Boolean - Interrupting`  
+**Command Line:**  `-v, --version`  
 
-Core:
-  Configuration of core functionality
+Shows the current version number then exits
 
-  -v, --version         show program's version number and exit
-  -d DOCKER_SOCKETS [DOCKER_SOCKETS ...], --docker-sockets DOCKER_SOCKETS [DOCKER_SOCKETS ...]
-                        Sockets for docker management
-                        DEFAULT: "unix://var/run/docker.sock"
-                        EXAMPLE: -d unix://var/run/docker.sock tcp://192.168.1.100:2376
+### Docker Sockets
+**Type:** `List - Space separated`  
+**Command Line:**  `-d, --docker-sockets`  
+**Environment Variable:** `DOCKER_SOCKETS`  
+**Example:** `-e DOCKER_SOCKETS="unix://var/run/docker.sock tcp://192.168.1.100:2376"`  
+
+Allows you to define a list of docker sockets. If defined, it does not include the local socket by default.
+
+### Interval
+**Type:** `Integer`  
+**Command Line:**  `-i, --interval`  
+**Environment Variable:** `INTERVAL`  
+**Example:** `-e INTERVAL=300`  
+
+The interval in seconds between checking for updates. There is a hard-coded 30 second minimum. Anything lower than that will set to 30. 
+
+###
   -i INTERVAL, --interval INTERVAL
                         Interval in seconds between checking for updates
                         DEFAULT: 300
