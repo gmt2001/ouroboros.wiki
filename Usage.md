@@ -7,44 +7,145 @@ docker run --rm pyouroboros/ouroboros --help
 # Options
 > All command line arguments can be substituted with an environment variable. command line options are kebab-case and environment variables are SCREAMING_CASE. E.g. `--docker-sockets vs. DOCKER_SOCKETS`. All examples will be given as environment variables for a `docker run` as --help will show command line examples
 
+* [Help][#help]
+
 ## Help
-**Type:** `Boolean - Interrupting`  
+**Type:** Boolean - Interrupting  
 **Command Line:**  `-h, --help`  
 
 Shows the help message then exits
 
 ## Core
 ### Version
-**Type:** `Boolean - Interrupting`  
+**Type:** Boolean - Interrupting  
 **Command Line:**  `-v, --version`  
 
 Shows the current version number then exits
 
 ### Docker Sockets
-**Type:** `List - Space separated`  
+**Type:** List - Space separated  
 **Command Line:**  `-d, --docker-sockets`  
 **Environment Variable:** `DOCKER_SOCKETS`  
+**Default:** `unix://var/run/docker.sock`  
 **Example:** `-e DOCKER_SOCKETS="unix://var/run/docker.sock tcp://192.168.1.100:2376"`  
 
 Allows you to define a list of docker sockets. If defined, it does not include the local socket by default.
 
+### Docker TLS Verify
+**Type:** Boolean  
+**Command Line:**  `-t, --docker-tls-verify`  
+**Environment Variable:** `DOCKER_TLS_VERIFY`  
+**Default:** `False`  
+**Example:** `-e DOCKER_TLS_VERIFY=true -v $DOCKER_CERT_FOLDER:/root/.docker/`  
+
+Enables docker TLS secure client connections by certificate
+
 ### Interval
-**Type:** `Integer`  
+**Type:** Integer  
 **Command Line:**  `-i, --interval`  
 **Environment Variable:** `INTERVAL`  
 **Example:** `-e INTERVAL=300`  
 
 The interval in seconds between checking for updates. There is a hard-coded 30 second minimum. Anything lower than that will set to 30. 
 
+### Log Level
+**Type:** String - Choice  
+**Command Line:**  `-l, --log-level`  
+**Environment Variable:** `LOG_LEVEL`  
+**Choices:**
+* debug
+* info
+* warn
+* error
+* critical
+
+**Example:** `-e LOG_LEVEL=info`  
+
+Sets your logging verbosity level.
+
+### Self Update
+**Type:** Boolean  
+**Command Line:**  `-u, --self-update`  
+**Environment Variable:** `SELF_UPDATE`  
+**Default:** `False`  
+**Example:** `-e SELF_UPDATE=true`  
+
+Let ouroboros update itself in addition to your other containers. Self updates require the the container to be named either ouroboros or ouroboros-updated and will alternate the former names for updates. Self updates will wipe update counters for notifications.
+
+### Run Once
+**Type:** Boolean - Interrupting  
+**Command Line:**  `-o, --run-once`   
+**Default:** `False`  
+
+Ouroboros will only do a single pass of all container checks, and then exit. This is a great way to granularly control scheduling with an outside scheduler like cron. If during the single pass ouroboros has to self-update, it will do another full pass after updating itself to ensure that all containers were checked.
+
+## Docker Specifics
+
+### Monitor
+**Type:** List - Space separated  
+**Command Line:**  `-m, --monitor`  
+**Environment Variable:** `MONITOR`  
+**Default:** `All`  
+**Example:** `-e MONITOR="nginx telegraf portainer"`  
+
+Define a list of containers you would like to monitor instead of all containers. If defined, labels then ignore take precedence. If a container is listed that does not match the name of currently running containers, it will be ignored.
+
+### Ignore
+**Type:** List - Space separated  
+**Command Line:**  `-n, --ignore`  
+**Environment Variable:** `IGNORE`  
+**Default:** `None`  
+**Example:** `-e IGNORE="mariadb influxdb mongo postgres"`  
+
+Define a list of containers you would like to ignore updates for. If a container is listed that does not match the name of currently running containers, it will be ignored.
+
+
+### Label Enable
+**Type:** Boolean  
+**Command Line:**  `-k, --label-enable`  
+**Environment Variable:** `LABEL_ENABLE`  
+**Default:** `False`  
+**Example:** `-e LABEL_ENABLE=true`  
+
+If a container has a `com.ouroboros.enable` label, only watch it if it is set to `true`. Supersedes monitor/ignore in precedence. This can be achieved by setting `LABEL com.ouroboros.enable="false"` in your Dockerfile or passing the label during creation of the container with `docker run -d --label=com.ouroboros.enable="false" person/image:tag`
+
+### Cleanup
+**Type:** Boolean  
+**Command Line:**  `-c, --cleanup`  
+**Environment Variable:** `CLEANUP`  
+**Default:** `False`  
+**Example:** `-e CLEANUP=true`  
+
+Remove the old images after updating. If you have multiple containers using the same image, it will ensure all containers are updated before successfully removing the image.
+
+### Latest
+**Type:** Boolean  
+**Command Line:**  `-L, --latest`  
+**Environment Variable:** `LATEST`  
+**Default:** `False`  
+**Example:** `-e LATEST=true`  
+
+Pull the `:latest` tags and update all containers to it, regardless of the current tag the container is running as.
+
+### Repository User
+**Type:** String  
+**Command Line:**  `-r, --repo-user`  
+**Environment Variable:** `REPO_USER`  
+**Default:** `None`  
+**Example:** `-e REPO_USER=johndoe1970`  
+
+Define a username for repository authentication. Will be ignored without defining a repository password.
+
+### Repository Password
+**Type:** String  
+**Command Line:**  `-R, --repo-pass`  
+**Environment Variable:** `REPO_PASS`  
+**Default:** `None`  
+**Example:** `-e REPO_PASS=0791eodnhoj`  
+
+Define a password for repository authentication. Will be ignored without defining a repository username.
+
 ###
-  -i INTERVAL, --interval INTERVAL
-                        Interval in seconds between checking for updates
-                        DEFAULT: 300
-  -l {debug,info,warn,error,critical}, --log-level {debug,info,warn,error,critical}
-                        Set logging level
-                        DEFAULT: info
-  -u, --self-update     Let ouroboros update itself
-  -o, --run-once        Single run
 
 Docker:
   Configuration of docker functionality
