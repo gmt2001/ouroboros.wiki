@@ -4,24 +4,24 @@ Command line arguments can be viewed by running:
 docker run --rm pyouroboros/ouroboros --help
 ```
 > All command line arguments can be substituted with an environment variable. command line options are kebab-case and environment variables are SCREAMING_CASE. E.g. `--docker-sockets vs. DOCKER_SOCKETS`. All examples will be given as environment variables for a `docker run` as --help will show command line examples
-
-* [Help](#help)
-* [Core](#core)
-  * [Version](#version)
-  * [Docker Sockets](#docker-sockets)
-  * [Docker TLS Verify](#docker-tls-verify)
-  * [Interval](#interval)
-  * [Log Level](#log-level)
-  * [Self Update](#self-update)
-  * [Run Once](#run-once)
-* [Docker Specifics](#docker-specifics)
-  * [Monitor](#monitor)
-  * [Ignore](#ignore)
-  * [Label Enable](#label-enable)
-  * [Cleanup](#cleanup)
-  * [Latest](#latest)
-  * [Repository User](#repository-user)
-  * [Repository Password](#repository-password)
+* Usage
+  * [Help](#help)
+  * [Core](#core)
+    * [Version](#version)
+    * [Docker Sockets](#docker-sockets)
+    * [Docker TLS Verify](#docker-tls-verify)
+    * [Interval](#interval)
+    * [Log Level](#log-level)
+    * [Self Update](#self-update)
+    * [Run Once](#run-once)
+  * [Docker Specifics](#docker-specifics)
+    * [Monitor](#monitor)
+    * [Ignore](#ignore)
+    * [Label Enable](#label-enable)
+    * [Cleanup](#cleanup)
+    * [Latest](#latest)
+    * [Repository User](#repository-user)
+    * [Repository Password](#repository-password)
 
 ## Help
 **Type:** Boolean - Interrupting  
@@ -161,94 +161,6 @@ Define a password for repository authentication. Will be ignored without definin
 
 ###
 
-Docker:
-  Configuration of docker functionality
-
-  -m MONITOR [MONITOR ...], --monitor MONITOR [MONITOR ...]
-                        Which container(s) to monitor
-                        DEFAULT: All
-  -n IGNORE [IGNORE ...], --ignore IGNORE [IGNORE ...]
-                        Container(s) to ignore
-                        EXAMPLE: -n container1 container2
-  -c, --cleanup         Remove old images after updating
-  -L, --latest          Check for latest image instead of pulling current tag
-  -r REPO_USER, --repo-user REPO_USER
-                        Private docker registry username
-                        EXAMPLE: foo@bar.baz
-  -R REPO_PASS, --repo-pass REPO_PASS
-                        Private docker registry password
-                        EXAMPLE: MyPa$$w0rd
-
-Data Export:
-  Configuration of data export functionality
-
-  -D {prometheus,influxdb}, --data-export {prometheus,influxdb}
-                        Enable exporting of data for chosen option
-  -a PROMETHEUS_ADDR, --prometheus-addr PROMETHEUS_ADDR
-                        Bind address to run Prometheus exporter on. Has no effect without --data-export prometheus
-                        DEFAULT: 127.0.0.1
-  -p PROMETHEUS_PORT, --prometheus-port PROMETHEUS_PORT
-                        Port to run Prometheus exporter on. Has no effect without --data-export prometheus
-                        DEFAULT: 8000
-  -I INFLUX_URL, --influx-url INFLUX_URL
-                        URL for influxdb, Has no effect without --data-export influxdb
-                        DEFAULT: 127.0.0.1
-  -P INFLUX_PORT, --influx-port INFLUX_PORT
-                        PORT for influxdb, Has no effect without --data-export influxdb
-                        DEFAULT: 8086
-  -U INFLUX_USERNAME, --influx-username INFLUX_USERNAME
-                        Username for influxdb, Has no effect without --data-export influxdb
-                        DEFAULT: root
-  -x INFLUX_PASSWORD, --influx-password INFLUX_PASSWORD
-                        Password for influxdb, Has no effect without --data-export influxdb
-                        DEFAULT: root
-  -X INFLUX_DATABASE, --influx-database INFLUX_DATABASE
-                        Database for influxdb, Required if using influxdb. Has no effect without --data-export influxdb.
-                        DEFAULT: root
-  -s, --influx-ssl      Use SSL when connecting to influxdb
-  -V, --influx-verify-ssl
-                        Verify SSL certificate when connecting to influxdb
-
-Notifications:
-  Configuration of notification functionality
-
-  -w WEBHOOK_URLS [WEBHOOK_URLS ...], --webhook-urls WEBHOOK_URLS [WEBHOOK_URLS ...]
-                        Webhook POST urls
-                        EXAMPLE: -w https://domain.tld/1234/asdf http://123.123.123.123:4040/re235
-  -y PUSHOVER_TOKEN, --pushover-token PUSHOVER_TOKEN
-                        Pushover token to authenticate against application
-                        EXAMPLE: -y af2r52352asd
-  -Y PUSHOVER_DEVICE, --pushover-device PUSHOVER_DEVICE
-                        Device to receive pushover notification
-                        EXAMPLE: -Y SamsungGalaxyS8
-  -z PUSHOVER_USER, --pushover-user PUSHOVER_USER
-                        Pushover user bound to application
-                        EXAMPLE: -z asdfweawefasdfawef
-  -e SMTP_HOST, --smtp-host SMTP_HOST
-                        SMTP relay hostname
-                        EXAMPLE: -e smtp.gmail.com
-  -E SMTP_PORT, --smtp-port SMTP_PORT
-                        SMTP relay port
-                        EXAMPLE: -E 587
-  -f, --smtp-starttls   SMTP relay uses STARTTLS
-  -F SMTP_USERNAME, --smtp-username SMTP_USERNAME
-                        SMTP relay username
-                        EXAMPLE: -F ouroboros@ouroboros.com
-  -g SMTP_PASSWORD, --smtp-password SMTP_PASSWORD
-                        SMTP relay password
-                        EXAMPLE: -g MyPa$$w0rd
-  -G SMTP_RECIPIENTS [SMTP_RECIPIENTS ...], --smtp-recipients SMTP_RECIPIENTS [SMTP_RECIPIENTS ...]
-                        SMTP notification recipients
-                        EXAMPLE: -G ouroboros@ouroboros.com ouroboros2@ouroboros.com
-  -j SMTP_FROM_EMAIL, --smtp-from-email SMTP_FROM_EMAIL
-                        SMTP from email
-                        EXAMPLE: -g notifications@ouroboros.com
-  -J SMTP_FROM_NAME, --smtp-from-name SMTP_FROM_NAME
-                        SMTP from name
-                        DEFAULT: Ouroboros
-
-EXAMPLE: ouroboros -d tcp://1.2.3.4:5678 -i 20 -m container1 container2 -l warn
-```
 
 ## Config File
 
