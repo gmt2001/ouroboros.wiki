@@ -177,7 +177,7 @@ Define a username for repository authentication. Will be ignored without definin
 
 Define a password for repository authentication. Will be ignored without defining a repository username.
 
-## Data Export
+## Data Export Options
 
 ### Log Level
 **Type:** String - Choice  
