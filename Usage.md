@@ -50,7 +50,7 @@ docker run --rm pyouroboros/ouroboros --help
       * [SMTP Recipients](#smtp-recipients)
       * [SMTP From Email](#smtp-from-email)
       * [SMTP From Name](#smtp-from-name)
-* [Examples](examples)
+* [Examples](#examples)
   * [Configuration](#configuration)
     * [.env File](#env-file)
   * [Scenarios](#scenarios)
@@ -209,6 +209,11 @@ Define a password for repository authentication. Will be ignored without definin
 Enables exporting metric data to your chosen application. If you choose Prometheus, and self update, port bindings will not persist. It is recommended to reverse proxy your exporter through nginx. If you choose influxdb, you must set influx database at minimum.
 
 ### Prometheus
+**Full Example:**
+```
+-e PROMETHEUS_ADDR=0.0.0.0 \
+-e PROMETHEUS_PORT=3579  
+```
 
 ### Prometheus Address
 **Type:** String  
@@ -229,6 +234,16 @@ Bind address for prometheus exporter to attach to.
 Bind port for prometheus exporter to attach to.
 
 ### Influxdb
+**Full Example:**
+```
+-e INFLUX_URL=influx.domain.tld \
+-e INFLUX_PORT=443 \
+-e INFLUX_USERNAME=ouroboros \
+-e INFLUX_PASSWORD=soroboruo \
+-e INFLUX_DATABASE=ouroboros \
+-e INFLUX_SSL=true \
+-e INFLUX_VERIFY_SSL=true
+```
 
 ### Influx URL
 **Type:** String  
@@ -302,7 +317,7 @@ Notifications are sent per socket, per run. The notification contains the socket
 **Environment Variable:** `WEBHOOK_URLS`  
 **Example:** `-e WEBHOOK_URLS="https://discordapp.com/asdfasdfasdf http://hc-ping.domain.tld/endpoint"`  
 
-List of URLs where you would like notifications sent. Ouroboros is URL-sensing and formats accordingly. Current auto-formatting is built-in for discord. Other types will be sent as slack formatted. If your URL contains "hc-ping" in it (easily done with reverse proxy locally), ouroboros will send a payload every run to that URL as a "health check" instead of a notification.
+List of URLs where you would like notifications sent. Ouroboros is URL-sensing and formats accordingly. Current auto-formatting is built-in for discord. Other types will be sent as slack formatted. If your URL contains "hc-ping" in it (easily done with reverse proxy locally), ouroboros will send a payload every run to that URL as a "health check" instead of a notification. See the notifications examples [wiki page](https://github.com/pyouroboros/ouroboros/wiki/Notifications) for more details.
 
 ### Pushover
 
@@ -399,18 +414,22 @@ Email to show as the From: address when sending. Please consult your email provi
 
 Name to show as the From: name attached to the From: address when sending.
 
-## .env File
+## Examples
+
+### Configuration
+
+### .env File
 
 You can provide a docker env file to supplement a config file with all the above listed arguments by utilizing the supported environment variables.
 
 ```bash
 docker run -d --name ouroboros \
-  --env-file env.list \
+  --env-file ouroboros.env \
   -v /var/run/docker.sock:/var/run/docker.sock \
   pyouroboros/ouroboros
 ```
 
-Sample `env.list`:
+Sample `ouroboros.env`:
 
 ```
 DOCKER_SOCKETS=tcp://localhost:2375
@@ -418,75 +437,7 @@ INTERVAL=60
 MONITOR="container_1 container_2"
 ```
 
-## Examples
-
-### Change update frequency
-
-An `interval` argument can be supplied to change how often ouroboros checks the remote docker registry for image updates (in seconds).
-
-> Default is 300s
-
-```bash
-docker run -d --name ouroboros \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  pyouroboros/ouroboros --interval 600
-```
-
-### Monitor select containers
-
-By default, ouroboros will monitor all running docker containers, but can be overridden to only monitor select containers by passing a `monitor` argument which supports an infinite amount of container names.
-
-> Default is all
-
-```bash
-docker run -d --name ouroboros \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  pyouroboros/ouroboros --monitor container_1 container_2 container_3
-```
-
-**Ignore select containers**
-
-```bash
-docker run -d --name ouroboros \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  pyouroboros/ouroboros --ignore container_1 container_2 container_3
-```
-
-### Change loglevel
-
-The amount of logging details can be suppressed by providing a `log-level` argument.
-
-> Default is info
-
-```bash
-docker run -d --name ouroboros \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  pyouroboros/ouroboros --log-level debug
-```
-
-### Update all containers and quit ouroboros
-
-If you prefer ouroboros didn't run all the time and only update all of your running containers in one go, provide the `run-once` argument and ouroboros will terminate itself after updating all your containers one time.
-
-> Default is `False`
-
-```bash
-docker run -d --name ouroboros \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  pyouroboros/ouroboros --run-once
-```
-
-### Remove old docker images
-
-Ouroboros has the option to remove the older docker image if a new one is found and the container is then updated. To tidy up after updates, pass the `cleanup` argument.
-
-> Default is `False`
-
-```bash
-docker run -d --name ouroboros \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  pyouroboros/ouroboros --cleanup
-```
+### Scenarios
 
 ### Prometheus metrics
 
@@ -523,16 +474,4 @@ containers_updated_created{container="busybox"} 1542152627.7476819
 # HELP containers_being_monitored Count of containers being monitored
 # TYPE containers_being_monitored gauge
 containers_being_monitored 2.0
-```
-
-### Webhook Notifications
-
-See the [notifications wiki](https://github.com/pyouroboros/ouroboros/wiki/Notifications) for more details.
-
- > Default is `None`
-
- ```bash
-docker run -d --name ouroboros \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  pyouroboros/ouroboros --webhook-urls https://hooks.slack.com/something https://discordapp.com/api/webhooks/something
 ```
