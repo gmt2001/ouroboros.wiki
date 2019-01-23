@@ -24,19 +24,35 @@ docker run --rm pyouroboros/ouroboros --help
     * [Repository Password](#repository-password)
   * [Data Export Options](#data-export-options)
     * [Data Export](#data-export)
-    * [Prometheus Address](#prometheus-address)
-    * [Prometheus Port](#prometheus-port)
-    * [Influx URL](#influx-url)
-    * [Influx Port](#influx-port)
-    * [Influx Username](#influx-username)
-    * [Influx Password](#influx-password)
-    * [Influx Database](#influx-database)
-    * [Influx SSL](#influx-ssl)
-    * [Influx Verify SSL](#influx-verify-ssl)
+    * [Prometheus](#prometheus)
+      * [Prometheus Address](#prometheus-address)
+      * [Prometheus Port](#prometheus-port)
+    * [Influxdb](#influxdb)
+      * [Influx URL](#influx-url)
+      * [Influx Port](#influx-port)
+      * [Influx Username](#influx-username)
+      * [Influx Password](#influx-password)
+      * [Influx Database](#influx-database)
+      * [Influx SSL](#influx-ssl)
+      * [Influx Verify SSL](#influx-verify-ssl)
+  * [Notifications](#notifications)
+    * [Webhook URLs](#webhook-urls)
+    * [Pushover](#pushover)
+      * [Pushover Token](#pushover-token)
+      * [Pushover Device](#pushover-device)
+      * [Pushover User](#pushover-user)
+    * [SMTP](#smtp)
+      * [SMTP Host](#smtp-host)
+      * [SMTP Port](#smtp-port)
+      * [SMTP Start TLS](#smtp-start-tls)
+      * [SMTP Username](#smtp-username)
+      * [SMTP Password](#smtp-password)
+      * [SMTP Recipients](#smtp-recipients)
+      * [SMTP From Email](#smtp-from-email)
+      * [SMTP From Name](#smtp-from-name)
 * [Examples](examples)
   * [Configuration](#configuration)
     * [.env File](#env-file)
-    * [docker-compose](#docker-compose)
   * [Scenarios](#scenarios)
     * [Prometheus](#prometheus)
     * [Influxdb](#influxdb)
@@ -292,25 +308,6 @@ Sample `env.list`:
 DOCKER_SOCKETS=tcp://localhost:2375
 INTERVAL=60
 MONITOR="container_1 container_2"
-```
-
-## Docker Compose
-
-```yaml
-version: '3'
-services:
-  nginx:
-    image: nginx:1.14-alpine
-    ports:
-     - 80:80
-  ouroboros:
-    image: pyouroboros/ouroboros
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    command: --interval 60 --log-level debug
-    environment:
-    - REPO_USER=user
-    - REPO_PASS=password
 ```
 
 ## Examples
