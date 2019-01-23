@@ -4,6 +4,9 @@ Command line arguments can be viewed by running:
 docker run --rm pyouroboros/ouroboros --help
 ```
 > All command line arguments can be substituted with an environment variable. command line options are kebab-case and environment variables are SCREAMING_CASE. E.g. `--docker-sockets vs. DOCKER_SOCKETS`. All examples will be given as environment variables for a `docker run` as --help will show command line examples
+
+***
+
 * Usage
   * [Help](#help)
   * [Core](#core)
@@ -53,9 +56,8 @@ docker run --rm pyouroboros/ouroboros --help
 * [Examples](#examples)
   * [Configuration](#configuration)
     * [.env File](#env-file)
-  * [Scenarios](#scenarios)
-    * [Prometheus](#prometheus)
-    * [Influxdb](#influxdb)
+
+***
 
 ## Help
 **Type:** Boolean - Interrupting  
@@ -214,6 +216,7 @@ Enables exporting metric data to your chosen application. If you choose Promethe
 -e PROMETHEUS_ADDR=0.0.0.0 \
 -e PROMETHEUS_PORT=3579  
 ```
+See [Prometheus Metrics](#prometheus-metrics) for more insight
 
 ### Prometheus Address
 **Type:** String  
@@ -317,9 +320,16 @@ Notifications are sent per socket, per run. The notification contains the socket
 **Environment Variable:** `WEBHOOK_URLS`  
 **Example:** `-e WEBHOOK_URLS="https://discordapp.com/asdfasdfasdf http://hc-ping.domain.tld/endpoint"`  
 
-List of URLs where you would like notifications sent. Ouroboros is URL-sensing and formats accordingly. Current auto-formatting is built-in for discord. Other types will be sent as slack formatted. If your URL contains "hc-ping" in it (easily done with reverse proxy locally), ouroboros will send a payload every run to that URL as a "health check" instead of a notification. See the notifications examples [wiki page](https://github.com/pyouroboros/ouroboros/wiki/Notifications) for more details.
+List of URLs where you would like notifications sent. Ouroboros is URL-sensing and formats accordingly. Current auto-formatting is built-in for discord. Other types will be sent as slack formatted. If your URL contains "hc-ping" in it (easily done with reverse proxy locally), ouroboros will send a payload every run to that URL as a "health check" instead of a notification. See the visual notifications examples [wiki page](https://github.com/pyouroboros/ouroboros/wiki/Notifications) for more details.
 
 ### Pushover
+**Full Example:**
+```
+-e PUSHOVER_TOKEN=asdghfds980df7g87dsfa897af \
+-e PUSHOVER_USER=d09fg8b7df8gb09dfg8b7bdfg \
+-e PUSHOVER_DEVICE=MyiPhone
+
+```
 
 ### Pushover Token
 **Type:** String  
@@ -346,6 +356,17 @@ Pushover device name. This only supports a single device name. If you would like
 Pushover User
 
 ### SMTP
+**Full Example:**
+```
+-e SMTP_HOST=smtp.gmail.com \
+-e SMTP_PORT=587 \
+-e SMTP_STARTTLS=true \
+-e SMTP_USERNAME=person@gmail.com \
+-e SMTP_PASSWORD=moc.liamg@nosrep \
+-e SMTP_RECIPIENTS="person1@gmail.com person2@gmail.com" \
+-e SMTP_FROM_EMAIL=ouroboros@my.domain.tld \
+-e SMTP_FROM_NAME=Ouroboros
+```
 
 ### SMTP Host
 **Type:** String  
