@@ -195,17 +195,20 @@ Define a password for repository authentication. Will be ignored without definin
 
 ## Data Export Options
 
-### Log Level
+### Data Export
 **Type:** String - Choice  
 **Command Line:**  `-D, --data-export`  
 **Environment Variable:** `DATA_EXPORT`  
 **Choices:**
 * prometheus
-* influxdb
+* influxdb  
+
 **Example:** 
 `-e DATA_EXPORT=influxdb`  
 
 Enables exporting metric data to your chosen application. If you choose Prometheus, and self update, port bindings will not persist. It is recommended to reverse proxy your exporter through nginx. If you choose influxdb, you must set influx database at minimum.
+
+### Prometheus
 
 ### Prometheus Address
 **Type:** String  
@@ -225,6 +228,8 @@ Bind address for prometheus exporter to attach to.
 
 Bind port for prometheus exporter to attach to.
 
+### Influxdb
+
 ### Influx URL
 **Type:** String  
 **Command Line:**  `-I, --influx-url`  
@@ -242,7 +247,6 @@ URL influxdb is listening on
 **Example:** `-e INFLUX_PORT=8123`  
 
 Port influxdb is listening on
-
 
 ### Influx Username
 **Type:** String  
@@ -271,7 +275,6 @@ Password to authenticate to influx with.
 
 Database to save data points to. Not set and required if using influxdb.
 
-
 ### Influx SSL
 **Type:** Boolean  
 **Command Line:**  `-s, --influx-ssl`  
@@ -281,7 +284,6 @@ Database to save data points to. Not set and required if using influxdb.
 
 Use SSL when connecting to influxdb. (mainly used when influxdb is behind an https reverse proxy)
 
-
 ### Influx Verify SSL
 **Type:** Boolean  
 **Command Line:**  `-V, --influx-verify-ssl`  
@@ -290,6 +292,112 @@ Use SSL when connecting to influxdb. (mainly used when influxdb is behind an htt
 **Example:** `-e INFLUX_VERIFY_SSL=true`  
 
 Verify the ssl certificate used when connecting to influxdb. only used in conjunction with influx ssl
+
+## Notifications
+Notifications are sent per socket, per run. The notification contains the socket, the containers updated since last start, and a list of containers updated this pass with from/to SHA.
+
+### Webhook URLs
+**Type:** List - Space separated  
+**Command Line:**  `-w, --webhook-urls`  
+**Environment Variable:** `WEBHOOK_URLS`  
+**Example:** `-e WEBHOOK_URLS="https://discordapp.com/asdfasdfasdf http://hc-ping.domain.tld/endpoint"`  
+
+List of URLs where you would like notifications sent. Ouroboros is URL-sensing and formats accordingly. Current auto-formatting is built-in for discord. Other types will be sent as slack formatted. If your URL contains "hc-ping" in it (easily done with reverse proxy locally), ouroboros will send a payload every run to that URL as a "health check" instead of a notification.
+
+### Pushover
+
+### Pushover Token
+**Type:** String  
+**Command Line:**  `-y, --pushover-token`  
+**Environment Variable:** `PUSHOVER_TOKEN`    
+**Example:** `-e PUSHOVER_TOKEN=asdghfds980df7g87dsfa897af`  
+
+Pushover authentication token
+
+### Pushover Device
+**Type:** String  
+**Command Line:**  `-Y, --pushover-device`  
+**Environment Variable:** `PUSHOVER_DEVICE`    
+**Example:** `-e PUSHOVER_DEVICE=MyiPhone`  
+
+Pushover device name. This only supports a single device name. If you would like to send the notification to a group of devices, use pushovers built-in group feature
+
+### Pushover User
+**Type:** String  
+**Command Line:**  `-z, --pushover-user`  
+**Environment Variable:** `PUSHOVER_USER`    
+**Example:** `-e PUSHOVER_USER=d09fg8b7df8gb09dfg8b7bdfg`  
+
+Pushover User
+
+### SMTP
+
+### SMTP Host
+**Type:** String  
+**Command Line:**  `-e, --smtp-host`  
+**Environment Variable:** `SMTP_HOST`    
+**Example:** `-e SMTP_HOST=smtp.gmail.com`  
+
+SMTP relay host to send emails to
+
+### SMTP Port
+**Type:** Integer  
+**Command Line:**  `-E, --smtp-port`  
+**Environment Variable:** `SMTP_PORT`  
+**Default:** `587`  
+**Example:** `-e SMTP_PORT=25`  
+
+SMTP relay port to send emails to
+
+### SMTP Start TLS
+**Type:** Boolean  
+**Command Line:**  `-f, --smtp-starttls`  
+**Environment Variable:** `SMTP_STARTTLS`  
+**Default:** `False`  
+**Example:** `-e SMTP_STARTTLS=true`  
+
+Use STARTTLS when connecting to SMTP relay host
+
+### SMTP Username
+**Type:** String  
+**Command Line:**  `-F, --smtp-username`  
+**Environment Variable:** `SMTP_USERNAME`    
+**Example:** `-e SMTP_USERNAME=person@gmail.com`  
+
+Username to authenticate with the SMTP relay host
+
+### SMTP Password
+**Type:** String  
+**Command Line:**  `-g, --smtp-password`  
+**Environment Variable:** `SMTP_PASSWORD`    
+**Example:** `-e SMTP_PASSWORD=moc.liamg@nosrep`  
+
+Password to authenticate with the SMTP relay host
+
+### SMTP Recipients
+**Type:** List - Space separated  
+**Command Line:**  `-G, --smtp-recipients`  
+**Environment Variable:** `SMTP_RECIPIENTS`  
+**Example:** `-e SMTP_RECIPIENTS="person1@gmail.com person2@gmail.com"`  
+
+List of email addresses to send the notifications to
+
+### SMTP From Email
+**Type:** String  
+**Command Line:**  `-j, --smtp-from-email`  
+**Environment Variable:** `SMTP_FROM_EMAIL`    
+**Example:** `-e SMTP_FROM_EMAIL=ouroboros@my.domain.tld`  
+
+Email to show as the From: address when sending. Please consult your email provider for valid options
+
+### SMTP From Name
+**Type:** String  
+**Command Line:**  `-j, --smtp-from-name`  
+**Environment Variable:** `SMTP_FROM_NAME`  
+**Default:** `Ouroboros`
+**Example:** `-e SMTP_FROM_NAME="Ouroboros - John Doe"`  
+
+Name to show as the From: name attached to the From: address when sending.
 
 ## .env File
 
