@@ -17,9 +17,9 @@ docker run -d --name ouroboros \
   pyouroboros/ouroboros
 ```
 
-### Mount config.json
+### Mount config.json (multiple registry credentials)
 
-You can alternatively bind mount ~/.docker/config.json which won't require the above environment variables.
+You can alternatively bind mount `~/.docker/config.json` which won't require the above environment variables and support authenticating to more than one docker registry in the event `REPO_USER` and `REPO_PASS` aren't the same for multiple sources.
 
 ```
 docker run -d --name ouroboros \
