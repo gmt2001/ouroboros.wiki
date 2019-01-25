@@ -109,6 +109,7 @@ The interval in seconds between checking for updates. There is a hard-coded 30 s
 * error
 * critical
 
+**Default:** `info`  
 **Example:** `-e LOG_LEVEL=info`  
 
 Sets your logging verbosity level.
