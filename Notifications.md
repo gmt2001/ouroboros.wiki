@@ -1,19 +1,37 @@
-## Email
+Ouroboros uses [apprise](https://github.com/caronc/apprise) to support a large variety of notification platforms.
 
-<img src="https://i.imgur.com/ZoI053H.jpg" alt="alt text" width="40%" height="40%">
+Example email/webhook usage with ouroboros:
 
-## Webhooks
-
-Ouroboros has the ability to trigger multiple webhooks for slack, discord, pushover integration or other automation without the need to specify the webhook type. Ouroboros will auto determine where the webhook should be sent depending on the url. Detailed request information can be seen by [enabling the debug loglevel](https://github.com/pyouroboros/ouroboros/wiki/Usage). If the appropriate [args/environment variables](https://github.com/pyouroboros/ouroboros/wiki/Usage) are supplied, a POST request will be sent to specified URLs with payload like so:
-
+```shell
+docker run -d --name ouroboros \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  pyouroboros/ouroboros -N 'mailtos://myUsername:myPassword@gmail.com?to=receivingAddress@gmail.com'\ 
+  'jsons://webhook.site/something
 ```
-{"text": "Container: alpine updated from sha256:34ea7509dcad10aa92310f2b41e3afbabed0811ee3a902d6d49cb90f075fe444 to sha256:3f53bb00af943dfdf815650be70c0fa7b426e56a66f5e3362b47a129d57d5991"}
-```
 
-**Discord**
+Currently [supported by apprise](https://github.com/caronc/apprise#supported-notifications):
 
-<img src="https://i.imgur.com/KWhIkhE.png" alt="alt text" width="40%" height="40%">
-
-**Pushover**
-
-<img src="https://i.imgur.com/UhdHmvv.jpg" alt="alt text" width="40%" height="40%">
+- Email
+- Webhooks
+  - JSON
+  - XML
+- Boxcar
+- Discord
+- Emby
+- Faast
+- Growl
+- IFTTT
+- Join
+- Kodi
+- Prowl
+- Pushalot
+- PushBullet
+- Pushjet
+- Pushover
+- Rocket.chat
+- Slack
+- Stride
+- Telegram
+- Twitter
+- XBMC
+- Windows Notifications
