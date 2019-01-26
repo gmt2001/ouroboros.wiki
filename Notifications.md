@@ -1,6 +1,6 @@
 Ouroboros uses [apprise](https://github.com/caronc/apprise) to support a large variety of notification platforms.
 
-Example email/webhook usage with ouroboros:
+### Example email/webhook usage
 
 ```shell
 docker run -d --name ouroboros \
@@ -9,10 +9,14 @@ docker run -d --name ouroboros \
   'jsons://webhook.site/something'
 ```
 
+### Sample integrations
+
 Some examples:
 - Email
 - Webhooks
 - Discord
 - Pushover
+
+### More Integrations
 
 See all notification integrations [supported by apprise](https://github.com/caronc/apprise#supported-notifications)
