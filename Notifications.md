@@ -9,29 +9,10 @@ docker run -d --name ouroboros \
   'jsons://webhook.site/something'
 ```
 
-Currently [supported by apprise](https://github.com/caronc/apprise#supported-notifications):
-
+Some examples:
 - Email
 - Webhooks
-  - JSON
-  - XML
-- Boxcar
 - Discord
-- Emby
-- Faast
-- Growl
-- IFTTT
-- Join
-- Kodi
-- Prowl
-- Pushalot
-- PushBullet
-- Pushjet
 - Pushover
-- Rocket.chat
-- Slack
-- Stride
-- Telegram
-- Twitter
-- XBMC
-- Windows Notifications
+
+See all notification integrations [supported by apprise](https://github.com/caronc/apprise#supported-notifications)
