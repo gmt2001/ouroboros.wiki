@@ -6,7 +6,7 @@ Example email/webhook usage with ouroboros:
 docker run -d --name ouroboros \
   -v /var/run/docker.sock:/var/run/docker.sock \
   pyouroboros/ouroboros -N 'mailtos://myUsername:myPassword@gmail.com?to=receivingAddress@gmail.com'\ 
-  'jsons://webhook.site/something
+  'jsons://webhook.site/something'
 ```
 
 Currently [supported by apprise](https://github.com/caronc/apprise#supported-notifications):
