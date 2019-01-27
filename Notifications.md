@@ -20,3 +20,7 @@ Some examples:
 ### More Integrations
 
 See all notification integrations [supported by apprise](https://github.com/caronc/apprise#supported-notifications)
+
+### Startup notifications
+
+If notifications are enabled, all notification platforms will be fired with a body stating that ouroboros has started with the current time set in the container and the timestamp of when ouroboros will next check for updates.
