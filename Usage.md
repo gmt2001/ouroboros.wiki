@@ -162,7 +162,7 @@ If a container has a `com.ouroboros.enable` label, only watch it if it is set to
 **Default:** `False`  
 **Example:** `-m LABELS_ONLY=true`  
 
-//TODO
+This flag allows a more strict control over ouroboros's updates. If the container does not have a `com.ouroboros.enable` label, it will be ignored completely
 
 ### Cleanup
 **Type:** Boolean  
