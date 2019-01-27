@@ -328,7 +328,7 @@ Ouroboros uses [apprise](https://github.com/caronc/apprise) to support a large v
 
 Notifications are sent per socket, per run. The notification contains the socket, the containers updated since last start, and a list of containers updated this pass with from/to SHA.
 
-See usage examples and all notification integrations [supported by apprise](https://github.com/caronc/apprise#supported-notification.
+More information can be found in the [notifications wiki](https://github.com/pyouroboros/ouroboros/wiki/Notifications).
 
 ## Examples
 
