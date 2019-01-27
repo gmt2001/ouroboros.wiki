@@ -119,7 +119,7 @@ Let ouroboros update itself in addition to your other containers. Self updates r
 Ouroboros will only do a single pass of all container checks, and then exit. This is a great way to granularly control scheduling with an outside scheduler like cron. If during the single pass ouroboros has to self-update, it will do another full pass after updating itself to ensure that all containers were checked.
 
 ### Dry Run
-**Type:** Boolean
+**Type:** Boolean  
 **Command Line:**  `-A, --dry-run`   
 **Default:** `False`  
 
