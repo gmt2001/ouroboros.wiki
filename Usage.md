@@ -17,10 +17,12 @@ docker run --rm pyouroboros/ouroboros --help
     * [Log Level](#log-level)
     * [Self Update](#self-update)
     * [Run Once](#run-once)
+    * [Dry Run](#dry-run)
   * [Docker Specifics](#docker-specifics)
     * [Monitor](#monitor)
     * [Ignore](#ignore)
     * [Label Enable](#label-enable)
+    * [Labels Only](#labels-only)
     * [Cleanup](#cleanup)
     * [Latest](#latest)
     * [Repository User](#repository-user)
@@ -39,20 +41,6 @@ docker run --rm pyouroboros/ouroboros --help
       * [Influx SSL](#influx-ssl)
       * [Influx Verify SSL](#influx-verify-ssl)
   * [Notifications](#notifications)
-    * [Webhook URLs](#webhook-urls)
-    * [Pushover](#pushover)
-      * [Pushover Token](#pushover-token)
-      * [Pushover Device](#pushover-device)
-      * [Pushover User](#pushover-user)
-    * [SMTP](#smtp)
-      * [SMTP Host](#smtp-host)
-      * [SMTP Port](#smtp-port)
-      * [SMTP Start TLS](#smtp-start-tls)
-      * [SMTP Username](#smtp-username)
-      * [SMTP Password](#smtp-password)
-      * [SMTP Recipients](#smtp-recipients)
-      * [SMTP From Email](#smtp-from-email)
-      * [SMTP From Name](#smtp-from-name)
 * [Examples](#examples)
   * [Configuration](#configuration)
     * [.env File](#env-file)
@@ -130,6 +118,13 @@ Let ouroboros update itself in addition to your other containers. Self updates r
 
 Ouroboros will only do a single pass of all container checks, and then exit. This is a great way to granularly control scheduling with an outside scheduler like cron. If during the single pass ouroboros has to self-update, it will do another full pass after updating itself to ensure that all containers were checked.
 
+### Dry Run
+**Type:** Boolean
+**Command Line:**  `-A, --dry-run`   
+**Default:** `False`  
+
+Ouroboros will only simulate container updates, but will not perform the actions. Best for testing configurations, seeing what updates **would** be applied. Best used with `run-once`.
+
 ## Docker Specifics
 
 ### Monitor
@@ -159,6 +154,15 @@ Define a list of containers you would like to ignore updates for. If a container
 **Example:** `-e LABEL_ENABLE=true`  
 
 If a container has a `com.ouroboros.enable` label, only watch it if it is set to `true`. Supersedes monitor/ignore in precedence. This can be achieved by setting `LABEL com.ouroboros.enable="false"` in your Dockerfile or passing the label during creation of the container with `docker run -d --label=com.ouroboros.enable="false" person/image:tag`
+
+### Labels Only
+**Type:** Boolean  
+**Command Line:**  `-m, --labels-only`  
+**Environment Variable:** `LABELS_ONLY`  
+**Default:** `False`  
+**Example:** `-m LABELS_ONLY=true`  
+
+//TODO
 
 ### Cleanup
 **Type:** Boolean  
@@ -313,128 +317,18 @@ Use SSL when connecting to influxdb. (mainly used when influxdb is behind an htt
 Verify the ssl certificate used when connecting to influxdb. only used in conjunction with influx ssl
 
 ## Notifications
+
+**Type:** List - Space separated  
+**Command Line:**  `-N, --notifiers`  
+**Environment Variable:** `NOTIFIERS`  
+**Default:** `None`  
+**Example:** `-n NOTIFIERS="mailtos://myUsername:myPassword@gmail.com?to=receivingAddress@gmail.com jsons://webhook.site/something"`  
+
+Ouroboros uses [apprise](https://github.com/caronc/apprise) to support a large variety of notification platforms.
+
 Notifications are sent per socket, per run. The notification contains the socket, the containers updated since last start, and a list of containers updated this pass with from/to SHA.
 
-### Webhook URLs
-**Type:** List - Space separated  
-**Command Line:**  `-w, --webhook-urls`  
-**Environment Variable:** `WEBHOOK_URLS`  
-**Example:** `-e WEBHOOK_URLS="https://discordapp.com/asdfasdfasdf http://hc-ping.domain.tld/endpoint"`  
-
-List of URLs where you would like notifications sent. Ouroboros is URL-sensing and formats accordingly. Current auto-formatting is built-in for discord. Other types will be sent as slack formatted. If your URL contains "hc-ping" in it (easily done with reverse proxy locally), ouroboros will send a payload every run to that URL as a "health check" instead of a notification. See the visual notifications examples [wiki page](https://github.com/pyouroboros/ouroboros/wiki/Notifications) for more details.
-
-### Pushover
-**Full Example:**
-```
--e PUSHOVER_TOKEN=asdghfds980df7g87dsfa897af \
--e PUSHOVER_USER=d09fg8b7df8gb09dfg8b7bdfg \
--e PUSHOVER_DEVICE=MyiPhone
-
-```
-
-### Pushover Token
-**Type:** String  
-**Command Line:**  `-y, --pushover-token`  
-**Environment Variable:** `PUSHOVER_TOKEN`    
-**Example:** `-e PUSHOVER_TOKEN=asdghfds980df7g87dsfa897af`  
-
-Pushover authentication token
-
-### Pushover Device
-**Type:** String  
-**Command Line:**  `-Y, --pushover-device`  
-**Environment Variable:** `PUSHOVER_DEVICE`    
-**Example:** `-e PUSHOVER_DEVICE=MyiPhone`  
-
-Pushover device name. This only supports a single device name. If you would like to send the notification to a group of devices, use pushovers built-in group feature
-
-### Pushover User
-**Type:** String  
-**Command Line:**  `-z, --pushover-user`  
-**Environment Variable:** `PUSHOVER_USER`    
-**Example:** `-e PUSHOVER_USER=d09fg8b7df8gb09dfg8b7bdfg`  
-
-Pushover User
-
-### SMTP
-**Full Example:**
-```
--e SMTP_HOST=smtp.gmail.com \
--e SMTP_PORT=587 \
--e SMTP_STARTTLS=true \
--e SMTP_USERNAME=person@gmail.com \
--e SMTP_PASSWORD=moc.liamg@nosrep \
--e SMTP_RECIPIENTS="person1@gmail.com person2@gmail.com" \
--e SMTP_FROM_EMAIL=ouroboros@my.domain.tld \
--e SMTP_FROM_NAME=Ouroboros
-```
-
-### SMTP Host
-**Type:** String  
-**Command Line:**  `-e, --smtp-host`  
-**Environment Variable:** `SMTP_HOST`    
-**Example:** `-e SMTP_HOST=smtp.gmail.com`  
-
-SMTP relay host to send emails to
-
-### SMTP Port
-**Type:** Integer  
-**Command Line:**  `-E, --smtp-port`  
-**Environment Variable:** `SMTP_PORT`  
-**Default:** `587`  
-**Example:** `-e SMTP_PORT=25`  
-
-SMTP relay port to send emails to
-
-### SMTP Start TLS
-**Type:** Boolean  
-**Command Line:**  `-f, --smtp-starttls`  
-**Environment Variable:** `SMTP_STARTTLS`  
-**Default:** `False`  
-**Example:** `-e SMTP_STARTTLS=true`  
-
-Use STARTTLS when connecting to SMTP relay host
-
-### SMTP Username
-**Type:** String  
-**Command Line:**  `-F, --smtp-username`  
-**Environment Variable:** `SMTP_USERNAME`    
-**Example:** `-e SMTP_USERNAME=person@gmail.com`  
-
-Username to authenticate with the SMTP relay host
-
-### SMTP Password
-**Type:** String  
-**Command Line:**  `-g, --smtp-password`  
-**Environment Variable:** `SMTP_PASSWORD`    
-**Example:** `-e SMTP_PASSWORD=moc.liamg@nosrep`  
-
-Password to authenticate with the SMTP relay host
-
-### SMTP Recipients
-**Type:** List - Space separated  
-**Command Line:**  `-G, --smtp-recipients`  
-**Environment Variable:** `SMTP_RECIPIENTS`  
-**Example:** `-e SMTP_RECIPIENTS="person1@gmail.com person2@gmail.com"`  
-
-List of email addresses to send the notifications to
-
-### SMTP From Email
-**Type:** String  
-**Command Line:**  `-j, --smtp-from-email`  
-**Environment Variable:** `SMTP_FROM_EMAIL`    
-**Example:** `-e SMTP_FROM_EMAIL=ouroboros@my.domain.tld`  
-
-Email to show as the From: address when sending. Please consult your email provider for valid options
-
-### SMTP From Name
-**Type:** String  
-**Command Line:**  `-j, --smtp-from-name`  
-**Environment Variable:** `SMTP_FROM_NAME`  
-**Default:** `Ouroboros`
-**Example:** `-e SMTP_FROM_NAME="Ouroboros - John Doe"`  
-
-Name to show as the From: name attached to the From: address when sending.
+See usage examples and all notification integrations [supported by apprise](https://github.com/caronc/apprise#supported-notification.
 
 ## Examples
 
