@@ -6,3 +6,4 @@ Welcome to the ouroboros wiki!
  - [Customized Scheduling](https://github.com/pyouroboros/ouroboros/wiki/Customized-Scheduling)
  - [Timezone Configuration](https://github.com/pyouroboros/ouroboros/wiki/Timezone-Configuration)
  - [Notifications](https://github.com/pyouroboros/ouroboros/wiki/Notifications)
+ - [Grafana](https://github.com/pyouroboros/ouroboros/wiki/Grafana)
