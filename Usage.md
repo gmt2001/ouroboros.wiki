@@ -213,7 +213,7 @@ Define a password for repository authentication. Will be ignored without definin
 **Example:** 
 `-e DATA_EXPORT=influxdb`  
 
-Enables exporting metric data to your chosen application. If you choose Prometheus, and self update, port bindings will not persist. It is recommended to reverse proxy your exporter through nginx. If you choose influxdb, you must set influx database at minimum.
+Enables exporting metric data to your chosen application. If you choose Prometheus, and self update, **host** port bindings will not persist. It is recommended to reverse proxy your exporter through nginx. If you choose influxdb, you must set influx database at minimum.
 
 ### Prometheus
 **Full Example:**
