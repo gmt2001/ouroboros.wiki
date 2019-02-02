@@ -14,6 +14,7 @@ docker run --rm pyouroboros/ouroboros --help
     * [Docker Sockets](#docker-sockets)
     * [Docker TLS Verify](#docker-tls-verify)
     * [Interval](#interval)
+    * [Cron](#cron)
     * [Log Level](#log-level)
     * [Self Update](#self-update)
     * [Run Once](#run-once)
@@ -81,10 +82,20 @@ Enables docker TLS secure client connections by certificate
 ### Interval
 **Type:** Integer  
 **Command Line:**  `-i, --interval`  
-**Environment Variable:** `INTERVAL`  
+**Environment Variable:** `INTERVAL`
+**Default**: `300`  
 **Example:** `-e INTERVAL=300`  
 
 The interval in seconds between checking for updates. There is a hard-coded 30 second minimum. Anything lower than that will set to 30. 
+
+### Cron
+**Type:** String  
+**Command Line:**  `-C, --cron`  
+**Environment Variable:** `CRON`  
+**Default**: `None`  
+**Example:** `-C CRON="*/5 * * * *"`   
+
+The schedule defined when to check for updates. If not defined, runs at interval.
 
 ### Log Level
 **Type:** String - Choice  
