@@ -93,7 +93,7 @@ The interval in seconds between checking for updates. There is a hard-coded 30 s
 **Command Line:**  `-C, --cron`  
 **Environment Variable:** `CRON`  
 **Default**: `None`  
-**Example:** `-C CRON="*/5 * * * *"`   
+**Example:** `-e CRON="*/5 * * * *"`   
 
 The schedule defined when to check for updates. If not defined, runs at interval.
 
