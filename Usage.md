@@ -42,6 +42,7 @@ docker run --rm pyouroboros/ouroboros --help
       * [Influx SSL](#influx-ssl)
       * [Influx Verify SSL](#influx-verify-ssl)
   * [Notifications](#notifications)
+  * [Labels](#labels)
 * [Examples](#examples)
   * [Configuration](#configuration)
     * [.env File](#env-file)
@@ -124,14 +125,16 @@ Let ouroboros update itself in addition to your other containers. Self updates r
 
 ### Run Once
 **Type:** Boolean - Interrupting  
-**Command Line:**  `-o, --run-once`   
+**Command Line:**  `-o, --run-once`  
+**Environment Variable:** `RUN_ONCE`  
 **Default:** `False`  
 
 Ouroboros will only do a single pass of all container checks, and then exit. This is a great way to granularly control scheduling with an outside scheduler like cron. If during the single pass ouroboros has to self-update, it will do another full pass after updating itself to ensure that all containers were checked.
 
 ### Dry Run
 **Type:** Boolean  
-**Command Line:**  `-A, --dry-run`   
+**Command Line:**  `-A, --dry-run` 
+**Environment Variable:** `DRY_RUN`  
 **Default:** `False`  
 
 Ouroboros will only simulate container updates, but will not perform the actions. Best for testing configurations, seeing what updates **would** be applied. Best used with `run-once`.
@@ -164,7 +167,7 @@ Define a list of containers you would like to ignore updates for. If a container
 **Default:** `False`  
 **Example:** `-e LABEL_ENABLE=true`  
 
-If a container has a `com.ouroboros.enable` label, only watch it if it is set to `true`. Supersedes monitor/ignore in precedence. This can be achieved by setting `LABEL com.ouroboros.enable="false"` in your Dockerfile or passing the label during creation of the container with `docker run -d --label=com.ouroboros.enable="false" person/image:tag`
+If a container has a `com.ouroboros.enable` label, only watch it if it is set to `true`. Supersedes monitor/ignore in precedence. This can be achieved by setting `LABEL com.ouroboros.enable="false"` in your Dockerfile or passing the label during creation of the container with `docker run -d --label=com.ouroboros.enable="false" person/image:tag`. See [Labels](#labels) for a list of all available labels.
 
 ### Labels Only
 **Type:** Boolean  
@@ -173,7 +176,7 @@ If a container has a `com.ouroboros.enable` label, only watch it if it is set to
 **Default:** `False`  
 **Example:** `-m LABELS_ONLY=true`  
 
-This flag allows a more strict control over ouroboros's updates. If the container does not have a `com.ouroboros.enable` label, it will be ignored completely
+This flag allows a more strict control over ouroboros's updates. If the container does not have a `com.ouroboros.enable` label, it will be ignored completely. If label_enable is not true, this option is ignored. See [Labels](#labels) for a list of all available labels.
 
 ### Cleanup
 **Type:** Boolean  
@@ -340,6 +343,24 @@ Ouroboros uses [apprise](https://github.com/caronc/apprise) to support a large v
 Notifications are sent per socket, per run. The notification contains the socket, the containers updated since last start, and a list of containers updated this pass with from/to SHA.
 
 More information can be found in the [notifications wiki](https://github.com/pyouroboros/ouroboros/wiki/Notifications).
+
+## Labels
+* `com.ouroboros.enable`
+
+  Example: `com.ouroboros.enable=true`  
+  Used for [Label Enable](#label-enable)
+* `com.ouroboros.depends_on`
+
+  Example: `com.ouroboros.depends_on=postgres,redis`
+  To simulate docker-compose depends_on functionality. If defined on any containers (by container _name_), all referenced containers will be turned off before the update process and then turned back on after the update process.
+* `com.ouroboros.hard_depends_on`
+
+    Example: `com.ouroboros.hard_depends_on=postgres,redis`  
+  Same as above with the exception that it will recreate the container instead of just turning it off/ton
+* `com.ouroboros.stop_signal`
+
+  Example: `com.ouroboros.stop_signal=SIGKILL`  
+  Define a stop signal to send to the container instead of SIGKILL. Can be string or int.
 
 ## Examples
 
