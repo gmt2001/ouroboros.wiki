@@ -367,6 +367,16 @@ Notifications are sent per socket, per run. The notification contains the socket
 
 More information can be found in the [notifications wiki](https://github.com/pyouroboros/ouroboros/wiki/Notifications).
 
+### Skip Startup Notifications
+
+**Type:** Boolean 
+**Command Line:**  `--skip-startup-notifications`  
+**Environment Variable:** `SKIP_STARTUP_NOTIFICATIONS`  
+**Default:** `False`  
+**Example:** `--skip-startup-notifications`  
+
+Currently in develop. Doesn't send startup notifications if arg is passed.
+
 ## Labels
 * `com.ouroboros.enable`
 
