@@ -369,7 +369,7 @@ More information can be found in the [notifications wiki](https://github.com/pyo
 
 ### Skip Startup Notifications
 
-**Type:** Boolean 
+**Type:** Boolean  
 **Command Line:**  `--skip-startup-notifications`  
 **Environment Variable:** `SKIP_STARTUP_NOTIFICATIONS`  
 **Default:** `False`  
