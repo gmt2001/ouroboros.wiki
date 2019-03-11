@@ -12,6 +12,7 @@ docker run --rm pyouroboros/ouroboros --help
   * [Core](#core)
     * [Version](#version)
     * [Docker Sockets](#docker-sockets)
+    * [Docker TLS](#docker-tls)
     * [Docker TLS Verify](#docker-tls-verify)
     * [Interval](#interval)
     * [Cron](#cron)
@@ -71,14 +72,36 @@ Shows the current version number then exits
 
 Allows you to define a list of docker sockets. If defined, it does not include the local socket by default.
 
-### Docker TLS Verify
+### Docker TLS
 **Type:** Boolean  
-**Command Line:**  `-t, --docker-tls-verify`  
-**Environment Variable:** `DOCKER_TLS_VERIFY`  
+**Command Line:**  `-t, --docker-tls`  
+**Environment Variable:** `DOCKER_TLS`  
 **Default:** `False`  
-**Example:** `-e DOCKER_TLS_VERIFY=true -v $DOCKER_CERT_FOLDER:/root/.docker/`  
+**Example:** `-e DOCKER_TLS=true`  
 
 Enables docker TLS secure client connections by certificate
+
+Example cert structure:
+```
+   /etc/docker/certs.d/         <-- Certificate directory
+    └── localhost:5000          <-- socket as defined in config after //
+       ├── client.cert          <-- Client certificate
+       ├── client.key           <-- Client key
+       └── ca.crt               <-- CA certificate
+```
+and would be mounted something like
+```
+-v /etc/docker/certs.d:/etc/docker/certs.d
+```
+
+### Docker TLS Verify
+**Type:** Boolean  
+**Command Line:**  `-T, --docker-tls-verify`  
+**Environment Variable:** `DOCKER_TLS_VERIFY`  
+**Default:** `False`  
+**Example:** `-e DOCKER_TLS_VERIFY=true`  
+
+Enables verifying docker TLS secure client connections by certificate  
 
 ### Interval
 **Type:** Integer  
