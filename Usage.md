@@ -375,7 +375,7 @@ More information can be found in the [notifications wiki](https://github.com/pyo
 **Default:** `False`  
 **Example:** `--skip-startup-notifications`  
 
-Currently in develop. Doesn't send startup notifications if arg is passed.
+Doesn't send startup notifications if arg is passed.
 
 ## Labels
 * `com.ouroboros.enable`
