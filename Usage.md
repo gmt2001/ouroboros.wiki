@@ -1,7 +1,7 @@
 Command line arguments can be viewed by running:
 
 ```
-docker run --rm pyouroboros/ouroboros --help
+docker run --rm gmt2001/ouroboros --help
 ```
 > All command line arguments can be substituted with an environment variable. command line options are kebab-case and environment variables are SCREAMING_CASE. E.g. `--docker-sockets vs. DOCKER_SOCKETS`. All examples will be given as environment variables for a `docker run` as --help will show command line examples
 
@@ -365,7 +365,7 @@ Ouroboros uses [apprise](https://github.com/caronc/apprise) to support a large v
 
 Notifications are sent per socket, per run. The notification contains the socket, the containers updated since last start, and a list of containers updated this pass with from/to SHA.
 
-More information can be found in the [notifications wiki](https://github.com/pyouroboros/ouroboros/wiki/Notifications).
+More information can be found in the [notifications wiki](https://github.com/gmt2001/ouroboros/wiki/Notifications).
 
 ### Skip Startup Notifications
 
@@ -407,7 +407,7 @@ You can provide a docker env file to supplement a config file with all the above
 docker run -d --name ouroboros \
   --env-file ouroboros.env \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  pyouroboros/ouroboros
+  gmt2001/ouroboros
 ```
 
 Sample `ouroboros.env`:
@@ -435,7 +435,7 @@ Ouroboros keeps track of containers being updated and how many are being monitor
 ```bash
 docker run -d --name ouroboros \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  -p 8000:8000 pyouroboros/ouroboros --data-export prometheus --prometheus-addr 0.0.0.0
+  -p 8000:8000 gmt2001/ouroboros --data-export prometheus --prometheus-addr 0.0.0.0
  ```
 
 You should then be able to see the metrics at http://localhost:8000/

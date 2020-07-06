@@ -13,7 +13,7 @@ Example using ouroboros to update containers every Monday at 5AM:
 **Docker**
 
 ```bash
-* 5 * * 1 docker run --rm -d --name ouroboros -v /var/run/docker.sock:/var/run/docker.sock pyouroboros/ouroboros --interval 1 --run-once
+* 5 * * 1 docker run --rm -d --name ouroboros -v /var/run/docker.sock:/var/run/docker.sock gmt2001/ouroboros --interval 1 --run-once
 ```
 
 **Pip installed CLI**

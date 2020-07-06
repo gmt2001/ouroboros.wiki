@@ -4,5 +4,5 @@ To more closely monitor ouroboros' actions and for accurate log ingestion, you c
 docker run -d --name ouroboros \
   -e TZ=America/Chicago \
   -v /var/run/docker.sock:/var/run/docker.sock \
-  pyouroboros/ouroboros
+  gmt2001/ouroboros
 ```

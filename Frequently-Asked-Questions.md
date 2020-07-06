@@ -1,4 +1,4 @@
-**If you can't find a solution here, on the [Usage](Usage) page, or in [Issues](https://github.com/pyouroboros/ouroboros/issues), feel free to ask in [Issues](https://github.com/pyouroboros/ouroboros/issues) or on [Discord](https://discord.gg/qHNByUW)**
+**If you can't find a solution here, on the [Usage](Usage) page, or in [Issues](https://github.com/gmt2001/ouroboros/issues), feel free to ask in [Issues](https://github.com/gmt2001/ouroboros/issues)**
 
 ## Configuration
 
