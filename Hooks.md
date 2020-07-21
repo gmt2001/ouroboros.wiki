@@ -114,7 +114,7 @@ Locals:
 
 ### Misc
 #### dry_run_update
-Runs when dry run mode is enabled, for each container that would of been updated
+Runs when Ouroboros is in _Container_ mode with dry-run mode enabled, for each container that would of been updated
 
 Locals:
 - _container_ - An instance of [Docker.Container](https://docker-py.readthedocs.io/en/stable/containers.html#container-objects) representing the current (outdated) container
@@ -122,7 +122,7 @@ Locals:
 - _latest_image_ - An instance of [Docker.Image](https://docker-py.readthedocs.io/en/stable/images.html#image-objects) representing the new image that the container can be updated to
 
 #### notify_update
-Runs when monitor-only mode is enabled, for each container that needs an update
+Runs when Ouroboros is in _Container_ mode with monitor-only mode enabled, for each container that needs an update
 
 Locals:
 - _container_ - An instance of [Docker.Container](https://docker-py.readthedocs.io/en/stable/containers.html#container-objects) representing the current (outdated) container
