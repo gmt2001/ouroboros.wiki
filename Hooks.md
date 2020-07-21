@@ -97,7 +97,7 @@ Locals:
 Runs when Ouroboros is in _Container_ mode, before an update occurs, but before the new container is created
 
 Locals:
-- _old_container_ - An instance of [Docker.Container](https://docker-py.readthedocs.io/en/stable/containers.html#container-objects) representing the old Ouroboros container
+- _old_container_ - An instance of [Docker.Container](https://docker-py.readthedocs.io/en/stable/containers.html#container-objects) representing the old container
 - _old_image_ - An instance of [Docker.Image](https://docker-py.readthedocs.io/en/stable/images.html#image-objects) representing the outdated image that the old container is running
 - _new_image_ - An instance of [Docker.Image](https://docker-py.readthedocs.io/en/stable/images.html#image-objects) representing the image that the new container will run
 
