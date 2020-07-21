@@ -21,6 +21,7 @@ For Example: `/app/pyouroboros/hooks/before_self_cleanup/mytask.py`
   - [before_update](#before_update)
   - [after_update](#after_update)
 - [Misc](#misc)
+  - [updates_enumerated](#updates_enumerated)
   - [dry_run_update](#dry_run_update)
   - [notify_update](#notify_update)
   - [before_image_cleanup](#before_image_cleanup)
@@ -113,6 +114,14 @@ Locals:
 ***
 
 ### Misc
+#### updates_enumerated
+Runs when Ouroboros is in _Container_ mode, after the update list has been enumerated
+
+Locals:
+- _updateable_ - A List of entries `(container, current_image, latest_image)` containing the [Docker.Container](https://docker-py.readthedocs.io/en/stable/containers.html#container-objects) representing the current (outdated) container, and [Docker.Image](https://docker-py.readthedocs.io/en/stable/images.html#image-objects) representing the current (outdated) image and the latest image, respectively
+- _depends_on_containers_ - A List of [Docker.Container](https://docker-py.readthedocs.io/en/stable/containers.html#container-objects) representing dependency containers that will be stopped before the updates occur, then started again after the updates conclude
+- _hard_depends_on_containers_ - A List of [Docker.Container](https://docker-py.readthedocs.io/en/stable/containers.html#container-objects) representing hard dependency containers that will be stopped before the updates occur, then recreated (without updating) after the updates conclude
+
 #### dry_run_update
 Runs when Ouroboros is in _Container_ mode with dry-run mode enabled, for each container that would of been updated
 
