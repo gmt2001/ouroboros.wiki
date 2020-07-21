@@ -22,6 +22,7 @@ docker run --rm gmt2001/ouroboros --help
     * [Dry Run](#dry-run)
   * [Docker Specifics](#docker-specifics)
     * [Monitor](#monitor)
+    * [Swarm](#swarm)
     * [Ignore](#ignore)
     * [Label Enable](#label-enable)
     * [Labels Only](#labels-only)
@@ -172,6 +173,15 @@ Ouroboros will only simulate container updates, but will not perform the actions
 **Example:** `-e MONITOR="nginx telegraf portainer"`  
 
 Define a list of containers you would like to monitor instead of all containers. If defined, labels then ignore take precedence. If a container is listed that does not match the name of currently running containers, it will be ignored.
+
+### Swarm
+**Type:** Boolean  
+**Command Line:**  `-S, --swarm`  
+**Environment Variable:** `SWARM`  
+**Default:** `false`  
+**Example:** `-e SWARM=true`  
+
+Put ouroboros in swarm mode. If set `true`, ouroboros will monitor and update Docker Swarm Services instead of individual Containers.
 
 ### Ignore
 **Type:** List - Space separated  
