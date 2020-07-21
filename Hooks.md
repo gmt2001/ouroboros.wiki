@@ -1,6 +1,8 @@
 Hooks can be created and run in Ouroboros v1.6.0+
 
-To create a hook, make a directory inside of the `/app/pyouroboros/hooks` directory with the name of the hook, then create one or more python files with the extension `.py`
+To create a hook, make a directory inside of the `/app/pyouroboros/hooks` directory of the Ouroboros volume with the name of the hook, then create one or more python files with the extension `.py`
+
+For Example: `/app/pyouroboros/hooks/before_self_cleanup/mytask.py`
 
 ***
 
