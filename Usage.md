@@ -165,6 +165,15 @@ Ouroboros will only simulate container updates, but will not perform the actions
 
 ## Docker Specifics
 
+### Timeout
+**Type:** Integer  
+**Command Line:**  `--docker-timeout`  
+**Environment Variable:** `DOCKER_TIMEOUT`  
+**Default:** `60`  
+**Example:** `-e DOCKER_TIMEOUT=120`  
+
+Docker client timeout, in seconds.
+
 ### Monitor
 **Type:** List - Space separated  
 **Command Line:**  `-m, --monitor`  
