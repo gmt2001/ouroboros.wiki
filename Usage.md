@@ -405,6 +405,7 @@ Doesn't send startup notifications if arg is passed.
 * `com.ouroboros.depends_on`
 
   Example: `com.ouroboros.depends_on=postgres,redis`
+
   To simulate docker-compose depends_on functionality. If defined on any containers (by container _name_), all referenced containers will be turned off before the update process and then turned back on after the update process.
 * `com.ouroboros.hard_depends_on`
 
