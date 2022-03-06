@@ -121,7 +121,7 @@ The interval in seconds between checking for updates. There is a hard-coded 30 s
 **Default**: `None`  
 **Example:** `-e CRON="*/5 * * * *"`   
 
-The schedule defined when to check for updates. If not defined, runs at interval.
+The schedule defined when to check for updates. If not defined, runs at interval. The cron schedule will run according to the timezone from `--timezone`.
 
 ### Log Level
 **Type:** String - Choice  
