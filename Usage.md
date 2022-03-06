@@ -112,7 +112,7 @@ Enables verifying docker TLS secure client connections by certificate
 **Default**: `300`  
 **Example:** `-e INTERVAL=300`  
 
-The interval in seconds between checking for updates. There is a hard-coded 30 second minimum. Anything lower than that will set to 30. If `--cron` is defined, this is ignored.
+The interval in seconds between checking for updates. There is a hard-coded 30 second minimum. Anything lower than that will set to 30. Ignored if `--cron` is defined.
 
 ### Cron
 **Type:** String  
@@ -121,7 +121,7 @@ The interval in seconds between checking for updates. There is a hard-coded 30 s
 **Default**: `None`  
 **Example:** `-e CRON="*/5 * * * *"`   
 
-The schedule defined when to check for updates. If not defined, runs at `--interval`. The cron schedule will run according to the timezone from `--timezone`.
+The schedule defined when to check for updates. The cron schedule will run according to the timezone from `--timezone`. If not defined, `--interval` will be used instead.
 
 ### Log Level
 **Type:** String - Choice  
