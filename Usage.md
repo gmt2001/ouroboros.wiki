@@ -21,6 +21,8 @@ docker run --rm ghcr.io/gmt2001/ouroboros --help
     * [Run Once](#run-once)
     * [Dry Run](#dry-run)
     * [Monitor Only](#monitor-only)
+    * [Language](#language)
+    * [Timezone](#timezone)
   * [Docker Specifics](#docker-specifics)
     * [Timeout](#timeout)
     * [Monitor](#monitor)
@@ -154,6 +156,7 @@ Let ouroboros update itself in addition to your other containers. Self updates r
 **Command Line:**  `-o, --run-once`  
 **Environment Variable:** `RUN_ONCE`  
 **Default:** `False`  
+**Example:** `-e RUN_ONCE=true`  
 
 Ouroboros will only do a single pass of all container checks, and then exit. This is a great way to granularly control scheduling with an outside scheduler like cron. If during the single pass ouroboros has to self-update, it will do another full pass after updating itself to ensure that all containers were checked. Overrides `--interval` and `--cron`.
 
@@ -161,7 +164,8 @@ Ouroboros will only do a single pass of all container checks, and then exit. Thi
 **Type:** Boolean  
 **Command Line:**  `-A, --dry-run` 
 **Environment Variable:** `DRY_RUN`  
-**Default:** `False`  
+**Default:** `False`
+**Example:** `-e DRY_RUN=true`    
 
 Ouroboros will only simulate container updates, but will not perform the actions. Best for testing configurations, seeing what updates **would** be applied. Best used with `run-once`.
 
@@ -170,8 +174,27 @@ Ouroboros will only simulate container updates, but will not perform the actions
 **Command Line:**  `-mo, --monitor-only` 
 **Environment Variable:** `MONITOR_ONLY`  
 **Default:** `False`  
+**Example:** `-e MONITOR_ONLY=true`  
 
 Ouroboros will only send update available notifications, but will not perform the actual updates. Best for situations where you want to know about updates, but decide for yourself when to apply them.
+
+### Language
+**Type:** String  
+**Command Line:**  `-la, --language`  
+**Environment Variable:** `LANGUAGE`  
+**Default**: `en`  
+**Example:** `-e LANGUAGE=es`   
+
+Set the language of the translation.
+
+### Timezone
+**Type:** String  
+**Command Line:**  `-tz, --timezone`  
+**Environment Variable:** `TZ`  
+**Default**: `UTC`  
+**Example:** `-e TZ=America/Chicago`   
+
+Set the timezone of notifications and cron. See [Timezone Configuration](Timezone-Configuration).
 
 ## Docker Specifics
 
