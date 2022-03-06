@@ -20,6 +20,7 @@ docker run --rm ghcr.io/gmt2001/ouroboros --help
     * [Self Update](#self-update)
     * [Run Once](#run-once)
     * [Dry Run](#dry-run)
+    * [Monitor Only](#monitor-only)
   * [Docker Specifics](#docker-specifics)
     * [Timeout](#timeout)
     * [Monitor](#monitor)
@@ -163,6 +164,14 @@ Ouroboros will only do a single pass of all container checks, and then exit. Thi
 **Default:** `False`  
 
 Ouroboros will only simulate container updates, but will not perform the actions. Best for testing configurations, seeing what updates **would** be applied. Best used with `run-once`.
+
+### Monitor Only
+**Type:** Boolean  
+**Command Line:**  `-mo, --monitor-only` 
+**Environment Variable:** `MONITOR_ONLY`  
+**Default:** `False`  
+
+Ouroboros will only send update available notifications, but will not perform the actual updates. Best for situations where you want to know about updates, but decide for yourself when to apply them.
 
 ## Docker Specifics
 
