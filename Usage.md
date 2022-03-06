@@ -223,7 +223,7 @@ Put ouroboros in swarm mode. If set `true`, ouroboros will monitor and update Do
 **Default:** `All`  
 **Example:** `-e MONITOR="nginx telegraf portainer"`  
 
-Define a list of containers you would like to monitor instead of all containers. If defined, labels then ignore take precedence. If a container is listed that does not match the name of currently running containers, it will be ignored.
+Define a list of containers you would like to monitor instead of all containers. If a container is also listed in `--ignore`, then the ignore takes priority. If a container is listed that does not match the name of currently running containers, it will be ignored.
 
 ### Ignore
 **Type:** List - Space separated  
@@ -232,7 +232,7 @@ Define a list of containers you would like to monitor instead of all containers.
 **Default:** `None`  
 **Example:** `-e IGNORE="mariadb influxdb mongo postgres"`  
 
-Define a list of containers you would like to ignore updates for. If a container is listed that does not match the name of currently running containers, it will be ignored.
+Define a list of containers you would like to ignore updates for. Overrides `--monitor`. If a container is listed that does not match the name of currently running containers, it will be ignored.
 
 
 ### Label Enable
