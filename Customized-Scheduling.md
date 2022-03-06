@@ -1,8 +1,8 @@
 # Scheduling
 
-Ouroboros supports `--interval` and `--cron` internally
+Ouroboros supports `--interval` and `--cron` internally.
 
-You can also schedule Ouroboros to run using built-in Linux system schedulers
+You can also schedule Ouroboros to run using built-in Linux system schedulers.
 
 - Cron
   - [Cron Tutorial](https://www.ostechnix.com/a-beginners-guide-to-cron-jobs/)
