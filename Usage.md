@@ -1,7 +1,7 @@
 Command line arguments can be viewed by running:
 
 ```
-docker run --rm gmt2001/ouroboros --help
+docker run --rm ghcr.io/gmt2001/ouroboros --help
 ```
 > All command line arguments can be substituted with an environment variable. command line options are kebab-case and environment variables are SCREAMING_CASE. E.g. `--docker-sockets vs. DOCKER_SOCKETS`. All examples will be given as environment variables for a `docker run` as --help will show command line examples
 
