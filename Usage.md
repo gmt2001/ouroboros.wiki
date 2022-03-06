@@ -31,7 +31,7 @@ docker run --rm ghcr.io/gmt2001/ouroboros --help
     * [Label Enable](#label-enable)
     * [Labels Only](#labels-only)
     * [Cleanup](#cleanup)
-    * [Latest](#latest)
+    * [Latest Only](#latest-only)
     * [Repository User](#repository-user)
     * [Repository Password](#repository-password)
   * [Data Export Options](#data-export-options)
@@ -262,14 +262,14 @@ This flag allows a more strict control over ouroboros's updates. If the containe
 
 Remove the old images after updating. If you have multiple containers using the same image, it will ensure all containers are updated before successfully removing the image.
 
-### Latest
+### Latest Only
 **Type:** Boolean  
-**Command Line:**  `-L, --latest`  
-**Environment Variable:** `LATEST`  
+**Command Line:**  `-L, --latest-only`  
+**Environment Variable:** `LATEST_ONLY`  
 **Default:** `False`  
-**Example:** `-e LATEST=true`  
+**Example:** `-e LATEST_ONLY=true`  
 
-Pull the `:latest` tags and update all containers to it, regardless of the current tag the container is running as.
+Pull the `:latest` tags and update all containers to it, regardless of the current tag the container is running as. If there is no `:latest` tag, the existing tag will be used.
 
 ### Repository User
 **Type:** String  
