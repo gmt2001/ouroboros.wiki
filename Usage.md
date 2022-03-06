@@ -112,7 +112,7 @@ Enables verifying docker TLS secure client connections by certificate
 **Default**: `300`  
 **Example:** `-e INTERVAL=300`  
 
-The interval in seconds between checking for updates. There is a hard-coded 30 second minimum. Anything lower than that will set to 30. 
+The interval in seconds between checking for updates. There is a hard-coded 30 second minimum. Anything lower than that will set to 30. If `--cron` is defined, this is ignored.
 
 ### Cron
 **Type:** String  
@@ -121,7 +121,7 @@ The interval in seconds between checking for updates. There is a hard-coded 30 s
 **Default**: `None`  
 **Example:** `-e CRON="*/5 * * * *"`   
 
-The schedule defined when to check for updates. If not defined, runs at interval. The cron schedule will run according to the timezone from `--timezone`.
+The schedule defined when to check for updates. If not defined, runs at `--interval`. The cron schedule will run according to the timezone from `--timezone`.
 
 ### Log Level
 **Type:** String - Choice  
@@ -154,7 +154,7 @@ Let ouroboros update itself in addition to your other containers. Self updates r
 **Environment Variable:** `RUN_ONCE`  
 **Default:** `False`  
 
-Ouroboros will only do a single pass of all container checks, and then exit. This is a great way to granularly control scheduling with an outside scheduler like cron. If during the single pass ouroboros has to self-update, it will do another full pass after updating itself to ensure that all containers were checked.
+Ouroboros will only do a single pass of all container checks, and then exit. This is a great way to granularly control scheduling with an outside scheduler like cron. If during the single pass ouroboros has to self-update, it will do another full pass after updating itself to ensure that all containers were checked. Overrides `--interval` and `--cron`.
 
 ### Dry Run
 **Type:** Boolean  
