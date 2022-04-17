@@ -35,6 +35,7 @@ docker run --rm ghcr.io/gmt2001/ouroboros --help
     * [Repository User](#repository-user)
     * [Repository Password](#repository-password)
   * [Data Export Options](#data-export-options)
+    * [Save Counters](#save-counters)
     * [Data Export](#data-export)
     * [Prometheus](#prometheus)
       * [Prometheus Address](#prometheus-address)
@@ -149,7 +150,7 @@ Sets your logging verbosity level.
 **Default:** `False`  
 **Example:** `-e SELF_UPDATE=true`  
 
-Let ouroboros update itself in addition to your other containers. Self updates require the the container to be named either ouroboros or ouroboros-updated and will alternate the former names for updates. Self updates will wipe update counters for notifications.
+Let ouroboros update itself in addition to your other containers. Self updates require the the container to be named either ouroboros or ouroboros-updated and will alternate the former names for updates. Self updates will wipe update counters for notifications, unless the [Save Counters](#save-counters) option is enabled.
 
 ### Run Once
 **Type:** Boolean - Interrupting  
@@ -290,6 +291,15 @@ Define a username for repository authentication. Will be ignored without definin
 Define a password for repository authentication. Will be ignored without defining a repository username.
 
 ## Data Export Options
+
+### Save Counters
+**Type:** Boolean  
+**Command Line:**  `-sc, --save-counters`  
+**Environment Variable:** `SAVE_COUNTERS`  
+**Default:** `False`  
+**Example:** `-e SAVE_COUNTERS=true`  
+
+Saves and restores the `total_updated` counter inserted into Apprise notifications when performing a self-update
 
 ### Data Export
 **Type:** String - Choice  
