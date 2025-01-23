@@ -135,7 +135,7 @@ The schedule defined when to check for updates. The cron schedule will run accor
 **Default**: `15`  
 **Example:** `-e GRACE=3600`   
 
-The maximum amount of time past the scheduled `cron` or `interval` where the update job will execute anyway, in seconds. The value `0` will disable this and only allow jobs to execute perfectly on schedule. The value `-1` is treated as Infinity.
+The maximum amount of time past the scheduled `cron` or `interval` where a missed update job will execute anyway, in seconds. The value `0` will disable this and only allow jobs to execute perfectly on schedule. The value `-1` is treated as Infinity.
 
 If multiple executions of the job that failed to fire pile up before the grace kicks in, the scheduler will only run the missed job once.
 
