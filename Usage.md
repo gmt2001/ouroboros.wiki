@@ -129,7 +129,7 @@ The interval in seconds between checking for updates. There is a hard-coded 30 s
 The schedule defined when to check for updates. The cron schedule will run according to the timezone from `--timezone`. If not defined, `--interval` will be used instead.
 
 ### Grace
-**Type:** Integer
+**Type:** Integer  
 **Command Line:**  `-G, --grace`  
 **Environment Variable:** `GRACE`  
 **Default**: `15`  
