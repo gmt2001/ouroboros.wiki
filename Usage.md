@@ -16,6 +16,7 @@ docker run --rm ghcr.io/gmt2001/ouroboros --help
     * [Docker TLS Verify](#docker-tls-verify)
     * [Interval](#interval)
     * [Cron](#cron)
+    * [Grace](#grace)
     * [Log Level](#log-level)
     * [Self Update](#self-update)
     * [Run Once](#run-once)
@@ -126,6 +127,17 @@ The interval in seconds between checking for updates. There is a hard-coded 30 s
 **Example:** `-e CRON="*/5 * * * *"`   
 
 The schedule defined when to check for updates. The cron schedule will run according to the timezone from `--timezone`. If not defined, `--interval` will be used instead.
+
+### Grace
+**Type:** Integer
+**Command Line:**  `-G, --grace`  
+**Environment Variable:** `GRACE`  
+**Default**: `15`  
+**Example:** `-e GRACE=3600`   
+
+The maximum amount of time past the scheduled `cron` or `interval` where the update job will execute anyway, in seconds. The value `0` will disable this and only allow jobs to execute perfectly on schedule. The value `-1` is treated as Infinity.
+
+If multiple executions of the job that failed to fire pile up before the grace kicks in, the scheduler will only run the missed job once.
 
 ### Log Level
 **Type:** String - Choice  
