@@ -229,6 +229,8 @@ Docker client timeout, in seconds.
 
 Put ouroboros in swarm mode. If set `true`, ouroboros will monitor and update Docker Swarm Services instead of individual Containers.
 
+NOTE: In swam mode, ouroboros will act as if `Labels Only` was set to `true`. Swam services must be tagged with `--label com.ouroboros.enable="true"` to be monitored/updated by ouroboros.
+
 ### Monitor
 **Type:** List - Space separated  
 **Command Line:**  `-m, --monitor`  
