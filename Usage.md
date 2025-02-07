@@ -229,7 +229,7 @@ Docker client timeout, in seconds.
 
 Put ouroboros in swarm mode. If set `true`, ouroboros will monitor and update Docker Swarm Services instead of individual Containers.
 
-NOTE: In swam mode, ouroboros will act as if `Labels Only` was set to `true`. Swam services must be tagged with `--label com.ouroboros.enable="true"` to be monitored/updated by ouroboros.
+NOTE: In swarm mode, ouroboros will force `--label-enable --labels-only`. Swam services must be tagged with `docker service update --label-add com.ouroboros.enable="true" myService` to be monitored/updated by ouroboros.
 
 ### Monitor
 **Type:** List - Space separated  
@@ -264,7 +264,7 @@ If a container has a `com.ouroboros.enable` label, only watch it if it is set to
 **Command Line:**  `-m, --labels-only`  
 **Environment Variable:** `LABELS_ONLY`  
 **Default:** `False`  
-**Example:** `-m LABELS_ONLY=true`  
+**Example:** `-e LABELS_ONLY=true`  
 
 This flag allows a more strict control over ouroboros's updates. If the container does not have a `com.ouroboros.enable` label, it will be ignored completely. If label_enable is not true, this option is ignored. See [Labels](#labels) for a list of all available labels.
 
